@@ -4,14 +4,28 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Criar Conta</title>
+    <title>Criar conta | VÉRTICE</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', sans-serif;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        :root {
+            --preto: #101010;
+            --card: #181818;
+            --card-input: #202020;
+            --verde: #d5ff00;
+            --branco: #ffffff;
+            --cinza: #999999;
+            --borda: #303030;
         }
 
         body {
@@ -19,35 +33,103 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            background: #14141b;
-            padding: 20px;
+            padding: 25px;
+            background: var(--preto);
+            color: var(--branco);
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            width: 500px;
+            height: 500px;
+            background: var(--verde);
+            opacity: .055;
+            filter: blur(150px);
+            border-radius: 50%;
+            top: -200px;
+            right: -150px;
+            pointer-events: none;
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            width: 400px;
+            height: 400px;
+            background: var(--verde);
+            opacity: .035;
+            filter: blur(140px);
+            border-radius: 50%;
+            bottom: -200px;
+            left: -150px;
+            pointer-events: none;
         }
 
         .container {
             width: 100%;
-            max-width: 420px;
-            background: linear-gradient( #1b1b23,rgb(17, 14, 32));
-            padding: 38px;
+            max-width: 440px;
+            padding: 38px 42px;
+            background: var(--card);
+            border: 1px solid var(--borda);
             border-radius: 15px;
-            border: 1px solid #30303b;
-            
+            position: relative;
+            z-index: 1;
+            box-shadow: 0 20px 70px #00000050;
+            margin: 20px 0;
         }
 
+        .logo {
+    position: absolute;
+    top: 30px;
+    left: 45px;
+    z-index: 2;
+}
+
+.logo a {
+    color: #ffffff;
+    font-size: 25px;
+    font-weight: 900;
+    letter-spacing: 4px;
+    text-decoration: none;
+}
+
+.logo span {
+    color: #d5ff00;
+}
+
+@media (max-width: 480px) {
+    .logo {
+        top: 22px;
+        left: 22px;
+    }
+
+    .logo a {
+        font-size: 21px;
+    }
+
+    .container {
+        margin-top: 65px;
+    }
+}
         .header {
-            margin-bottom: 30px;
+            margin-bottom: 28px;
+            text-align: center;
         }
 
         .header h1 {
-            color: #fff;
+            color: var(--branco);
             font-size: 27px;
-            margin-bottom: 8px;
-            text-align: center;
+            font-weight: 800;
+            margin-bottom: 9px;
+            letter-spacing: -1px;
         }
 
         .header p {
-            color: #9999a8;
+            color: var(--cinza);
             font-size: 14px;
-            text-align: center;
         }
 
         .input-group {
@@ -56,111 +138,166 @@
 
         .input-group label {
             display: block;
-            color: #dedee5;
+            color: #e5e5e5;
             font-size: 13px;
-            margin-bottom: 8px;
+            font-weight: 600;
+            margin-bottom: 9px;
         }
 
         .input-group input {
             width: 100%;
-            height: 47px;
-            padding: 0 14px;
-            background: #1f1f2c;
-            border: 1px solid #484857;
+            height: 49px;
+            padding: 0 15px;
+            background: var(--card-input);
+            border: 1px solid #383838;
             border-radius: 7px;
             outline: none;
-            color: white;
+            color: var(--branco);
             font-size: 14px;
-            transition: .3s;
+            transition: .25s;
         }
 
         .input-group input:focus {
-            border-color: #6163e9;
-            box-shadow: 0 0 0 3px #7270ff18;
+            border-color: var(--verde);
+            box-shadow: 0 0 0 3px #d5ff0018;
         }
 
         .input-group input::placeholder {
-            color: #777783;
+            color: #777777;
         }
 
         .btn-cadastro {
             width: 100%;
-            height: 48px;
+            height: 50px;
             border: none;
             border-radius: 7px;
-            background: #252785;
-            color: white;
-            font-size: 15px;
-            font-weight: 600;
+            background: var(--verde);
+            color: #101010;
+            font-size: 14px;
+            font-weight: 800;
             cursor: pointer;
-            transition: .3s;
+            transition: .25s;
             margin-top: 5px;
-            text-align: center;
         }
 
         .btn-cadastro:hover {
-            background: #4648be;
+            background: #e4ff55;
             transform: translateY(-2px);
+            box-shadow: 0 7px 25px #d5ff0020;
+        }
+
+        .btn-cadastro:disabled {
+            opacity: .6;
+            cursor: not-allowed;
+            transform: none;
         }
 
         .footer {
             text-align: center;
-            margin-top: 25px;
-            color: #9999a8;
+            margin-top: 27px;
+            color: var(--cinza);
             font-size: 13px;
         }
 
         .footer a {
-            color: #6163e9;
+            color: var(--verde);
             text-decoration: none;
-            font-weight: 600;
+            font-weight: 700;
+            margin-left: 3px;
+            transition: .2s;
         }
 
         .footer a:hover {
-            text-decoration: underline;
+            color: white;
+        }
+
+        .voltar {
+            display: block;
+            text-align: center;
+            margin-top: 25px;
+            color: #777777;
+            font-size: 12px;
+            text-decoration: none;
+            transition: .2s;
+        }
+
+        .voltar:hover {
+            color: var(--verde);
         }
 
         @media (max-width: 480px) {
             .container {
-                padding: 27px 22px;
+                padding: 30px 23px;
+            }
+
+            .header h1 {
+                font-size: 24px;
+            }
+
+            .logo {
+                margin-bottom: 28px;
             }
         }
+
+
     </style>
 </head>
 
 <body>
 
-    <div class="container">
+    <div class="logo">
+    <a href="index.html">VÉRTICE<span>.</span></a>
+</div>
+
+    <main class="container">
 
         <div class="header">
-            <h1>Criar conta</h1>
-            <p>Preencha seus dados para começar.</p>
+            <h1>Crie sua conta.</h1>
+            <p>Preencha seus dados para fazer parte da VÉRTICE.</p>
         </div>
 
         <form id="formCadastro">
 
             <div class="input-group">
                 <label for="nome">Nome completo</label>
-                <input type="text" id="nome"
-                    placeholder="Digite seu nome" required>
+                <input
+                    type="text"
+                    id="nome"
+                    placeholder="Digite seu nome"
+                    autocomplete="name"
+                    required>
             </div>
 
             <div class="input-group">
                 <label for="email">E-mail</label>
-                <input type="email" id="email"
-                    placeholder="seuemail@exemplo.com" required>
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="seuemail@exemplo.com"
+                    autocomplete="email"
+                    required>
             </div>
 
             <div class="input-group">
                 <label for="senha">Senha</label>
-                <input type="password" id="senha"
-                    placeholder="Crie uma senha" required minlength="6">
+                <input
+                    type="password"
+                    id="senha"
+                    placeholder="Crie uma senha"
+                    autocomplete="new-password"
+                    minlength="6"
+                    required>
             </div>
 
             <div class="input-group">
                 <label for="confirmar">Confirmar senha</label>
-                <input type="password" id="confirmar"
-                    placeholder="Digite a senha novamente" required>
+                <input
+                    type="password"
+                    id="confirmar"
+                    placeholder="Digite a senha novamente"
+                    autocomplete="new-password"
+                    minlength="6"
+                    required>
             </div>
 
             <button type="submit" class="btn-cadastro">
@@ -174,11 +311,15 @@
             <a href="login.html">Fazer login</a>
         </div>
 
-    </div>
+        <a href="index.html" class="voltar">
+            ← Voltar para a loja
+        </a>
 
-   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="js/supabase.js"></script>
-<script src="js/cadastro.js"></script>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/cadastro.js"></script>
 
 </body>
 </html>

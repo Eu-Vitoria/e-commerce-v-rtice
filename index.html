@@ -441,10 +441,154 @@ footer {padding:55px 0 20px}
     .categories,.products {grid-template-columns:1fr 1fr}
     .product-image {height:175px}
 }
+
+
+/* NOTIFICAÇÕES VÉRTICE */
+#vertice-notifications {
+    position: fixed;
+    top: 25px;
+    right: 25px;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 360px;
+    max-width: calc(100% - 30px);
+    pointer-events: none;
+}
+
+.vertice-toast {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    box-shadow: 0 15px 45px rgba(0,0,0,.25);
+    pointer-events: auto;
+    animation: toastEntrada .4s ease forwards;
+}
+
+.vertice-toast.saindo {
+    animation: toastSaida .3s ease forwards;
+}
+
+.toast-icon {
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 7px;
+    background: rgba(213,255,0,.12);
+    color: var(--accent);
+    font-size: 19px;
+}
+
+.toast-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.toast-content h4 {
+    font-size: 13px;
+    font-weight: 900;
+    margin-bottom: 5px;
+    color: var(--text);
+}
+
+.toast-content p {
+    font-size: 11px;
+    line-height: 1.5;
+    color: var(--secondary);
+}
+
+.toast-close {
+    align-self: flex-start;
+    background: transparent;
+    border: none;
+    color: var(--secondary);
+    font-size: 14px;
+    padding: 3px;
+    cursor: pointer;
+}
+
+.toast-close:hover {
+    color: var(--accent);
+}
+
+.toast-progress {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 3px;
+    width: 100%;
+    background: var(--accent);
+    transform-origin: left;
+    animation: toastProgresso 4s linear forwards;
+}
+
+.vertice-toast.erro .toast-icon {
+    background: rgba(255,75,75,.12);
+    color: #ff5555;
+}
+
+.vertice-toast.erro .toast-progress {
+    background: #ff5555;
+}
+
+.vertice-toast.info .toast-icon {
+    background: rgba(80,160,255,.12);
+    color: #50a0ff;
+}
+
+.vertice-toast.info .toast-progress {
+    background: #50a0ff;
+}
+
+@keyframes toastEntrada {
+    from {
+        opacity: 0;
+        transform: translateX(35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes toastSaida {
+    to {
+        opacity: 0;
+        transform: translateX(35px);
+    }
+}
+
+@keyframes toastProgresso {
+    from { transform: scaleX(1); }
+    to { transform: scaleX(0); }
+}
+
+@media(max-width:600px) {
+    #vertice-notifications {
+        top: 15px;
+        right: 15px;
+        left: 15px;
+        width: auto;
+        max-width: none;
+    }
+}
+
 </style>
 </head>
 
 <body>
+
+
+    <div id="vertice-notifications"></div>
 
 <div class="top-bar">
     Frete grátis nas compras acima de R$ 199 | Vista seu estilo
@@ -806,10 +950,85 @@ footer {padding:55px 0 20px}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/supabase.js"></script>
 
+
 <script>
 /* VERIFICAR SUPABASE */
 if (typeof supabaseClient === 'undefined') {
     throw new Error('Supabase não foi inicializado. Verifique js/supabase.js.');
+}
+
+/* NOTIFICAÇÕES PERSONALIZADAS */
+function mostrarAviso(mensagem, tipo = 'sucesso', titulo = '') {
+    const container = document.getElementById('vertice-notifications');
+
+    if (!container) return;
+
+    const configuracoes = {
+        sucesso: {
+            icone: 'fa-solid fa-check',
+            titulo: 'Tudo certo!'
+        },
+        erro: {
+            icone: 'fa-solid fa-circle-exclamation',
+            titulo: 'Ops! Algo deu errado'
+        },
+        info: {
+            icone: 'fa-solid fa-circle-info',
+            titulo: 'Atenção'
+        }
+    };
+
+    const tipoValido = configuracoes[tipo] ? tipo : 'info';
+    const config = configuracoes[tipoValido];
+
+    const notificacao = document.createElement('div');
+    notificacao.className = `vertice-toast ${tipoValido}`;
+
+    const icone = document.createElement('div');
+    icone.className = 'toast-icon';
+
+    const elementoIcone = document.createElement('i');
+    elementoIcone.className = config.icone;
+    icone.appendChild(elementoIcone);
+
+    const conteudo = document.createElement('div');
+    conteudo.className = 'toast-content';
+
+    const tituloElemento = document.createElement('h4');
+    tituloElemento.textContent = titulo || config.titulo;
+
+    const mensagemElemento = document.createElement('p');
+    mensagemElemento.textContent = mensagem;
+
+    conteudo.append(tituloElemento, mensagemElemento);
+
+    const fechar = document.createElement('button');
+    fechar.className = 'toast-close';
+    fechar.type = 'button';
+    fechar.setAttribute('aria-label', 'Fechar notificação');
+    fechar.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+
+    const progresso = document.createElement('div');
+    progresso.className = 'toast-progress';
+
+    notificacao.append(icone, conteudo, fechar, progresso);
+    container.appendChild(notificacao);
+
+    let removida = false;
+
+    function remover() {
+        if (removida) return;
+
+        removida = true;
+        notificacao.classList.add('saindo');
+
+        setTimeout(() => {
+            notificacao.remove();
+        }, 300);
+    }
+
+    fechar.addEventListener('click', remover);
+    setTimeout(remover, 4000);
 }
 
 /* TEMA */
@@ -818,13 +1037,22 @@ const iconeTema = botaoTema.querySelector('i');
 
 function aplicarTema(tema) {
     const claro = tema === 'claro';
+
     document.body.classList.toggle('tema-claro', claro);
-    iconeTema.className = claro ? 'fa-solid fa-moon' : 'fa-solid fa-sun';
+
+    iconeTema.className = claro
+        ? 'fa-solid fa-moon'
+        : 'fa-solid fa-sun';
+
     localStorage.setItem('temaVertice', tema);
 }
 
 botaoTema.addEventListener('click', () => {
-    aplicarTema(document.body.classList.contains('tema-claro') ? 'escuro' : 'claro');
+    aplicarTema(
+        document.body.classList.contains('tema-claro')
+            ? 'escuro'
+            : 'claro'
+    );
 });
 
 if (localStorage.getItem('temaVertice') === 'claro') {
@@ -833,10 +1061,16 @@ if (localStorage.getItem('temaVertice') === 'claro') {
 
 /* PESQUISA */
 function pesquisar() {
-    const termo = document.getElementById('campo-pesquisa').value.toLowerCase().trim();
+    const campo = document.getElementById('campo-pesquisa');
+    const termo = campo.value.toLowerCase().trim();
 
     if (!termo) {
-        alert('Digite o nome de um produto.');
+        mostrarAviso(
+            'Digite o nome de um produto.',
+            'info',
+            'Pesquisa'
+        );
+        campo.focus();
         return;
     }
 
@@ -844,14 +1078,30 @@ function pesquisar() {
 
     document.querySelectorAll('.product-card').forEach(card => {
         const corresponde = card.innerText.toLowerCase().includes(termo);
+
         card.style.display = corresponde ? '' : 'none';
+
         if (corresponde) encontrados++;
     });
 
-    document.getElementById('novidades').scrollIntoView({behavior:'smooth'});
+    document.getElementById('novidades').scrollIntoView({
+        behavior: 'smooth'
+    });
 
-    if (!encontrados) alert('Nenhum produto encontrado.');
+    if (!encontrados) {
+        mostrarAviso(
+            'Não encontramos produtos com esse nome. Tente outra pesquisa.',
+            'info',
+            'Nenhum resultado'
+        );
+    }
 }
+
+document.getElementById('campo-pesquisa').addEventListener('keydown', event => {
+    if (event.key === 'Enter') {
+        pesquisar();
+    }
+});
 
 /* FAVORITOS */
 const CHAVE_FAVORITOS = 'verticeFavoritos';
@@ -887,6 +1137,7 @@ function inicializarFavoritos() {
         const ativo = favoritosSalvos.includes(nome);
 
         botao.classList.toggle('active', ativo);
+
         botao.querySelector('i').className = ativo
             ? 'fa-solid fa-heart'
             : 'fa-regular fa-heart';
@@ -894,12 +1145,21 @@ function inicializarFavoritos() {
         botao.addEventListener('click', () => {
             botao.classList.toggle('active');
 
-            botao.querySelector('i').className =
-                botao.classList.contains('active')
-                    ? 'fa-solid fa-heart'
-                    : 'fa-regular fa-heart';
+            const favoritado = botao.classList.contains('active');
+
+            botao.querySelector('i').className = favoritado
+                ? 'fa-solid fa-heart'
+                : 'fa-regular fa-heart';
 
             salvarFavoritos();
+
+            mostrarAviso(
+                favoritado
+                    ? `${nome} foi adicionado aos seus favoritos.`
+                    : `${nome} foi removido dos seus favoritos.`,
+                'sucesso',
+                favoritado ? 'Adicionado aos favoritos' : 'Favorito removido'
+            );
         });
     });
 }
@@ -910,6 +1170,7 @@ function mostrarFavoritos() {
 
     cards.forEach(card => {
         const favorito = card.querySelector('.favorite').classList.contains('active');
+
         card.style.display = favorito ? '' : 'none';
 
         if (favorito) encontrados++;
@@ -917,17 +1178,27 @@ function mostrarFavoritos() {
 
     fecharPerfil();
 
-    document.getElementById('novidades').scrollIntoView({behavior:'smooth'});
+    document.getElementById('novidades').scrollIntoView({
+        behavior: 'smooth'
+    });
 
     if (!encontrados) {
-        alert('Você ainda não adicionou produtos aos favoritos.');
-        cards.forEach(card => card.style.display = '');
-    }
-}
+        mostrarAviso(
+            'Você ainda não adicionou produtos aos favoritos.',
+            'info',
+            'Sua lista está vazia'
+        );
 
-/* AVISOS */
-function mostrarAviso(mensagem) {
-    alert(mensagem);
+        cards.forEach(card => {
+            card.style.display = '';
+        });
+    } else {
+        mostrarAviso(
+            `Você tem ${encontrados} produto(s) nos favoritos.`,
+            'info',
+            'Meus favoritos'
+        );
+    }
 }
 
 /* CARRINHO */
@@ -945,13 +1216,13 @@ function carregarCarrinho() {
                 typeof p.nome === 'string' &&
                 Number.isFinite(Number(p.preco)) &&
                 Number.isFinite(Number(p.quantidade)) &&
-                p.quantidade > 0
+                Number(p.quantidade) > 0
             ).map(p => ({
-                id:p.id || p.nome,
-                nome:p.nome,
-                imagem:p.imagem || '',
-                preco:Number(p.preco),
-                quantidade:Number(p.quantidade)
+                id: p.id || p.nome,
+                nome: p.nome,
+                imagem: p.imagem || '',
+                preco: Number(p.preco),
+                quantidade: Number(p.quantidade)
             }))
             : [];
     } catch (erro) {
@@ -967,6 +1238,7 @@ function salvarCarrinho() {
 
 function adicionarAoCarrinho(botao) {
     const card = botao.closest('.product-card');
+
     if (!card) return;
 
     const nome = card.querySelector('h3')?.textContent.trim();
@@ -975,24 +1247,43 @@ function adicionarAoCarrinho(botao) {
     const correspondencia = precoTexto.match(/R\$\s*([\d.]+,\d{2})/);
 
     if (!nome || !correspondencia) {
-        alert('Não foi possível identificar o nome ou o preço deste produto.');
+        mostrarAviso(
+            'Não foi possível identificar o nome ou o preço deste produto.',
+            'erro'
+        );
         return;
     }
 
-    const preco = Number(correspondencia[1].replace(/\./g, '').replace(',', '.'));
+    const preco = Number(
+        correspondencia[1].replace(/\./g, '').replace(',', '.')
+    );
+
     const existente = carrinho.find(item => item.nome === nome);
 
     if (existente) {
         existente.quantidade += 1;
     } else {
-        carrinho.push({id:nome,nome,imagem,preco,quantidade:1});
+        carrinho.push({
+            id: nome,
+            nome,
+            imagem,
+            preco,
+            quantidade: 1
+        });
     }
 
     salvarCarrinho();
 
     botao.classList.add('added');
+
     const textoOriginal = botao.textContent;
     botao.textContent = 'ADICIONADO!';
+
+    mostrarAviso(
+        `${nome} foi adicionado à sua sacola.`,
+        'sucesso',
+        'Produto adicionado!'
+    );
 
     setTimeout(() => {
         botao.textContent = textoOriginal;
@@ -1001,28 +1292,50 @@ function adicionarAoCarrinho(botao) {
 }
 
 document.querySelectorAll('.add-cart').forEach(botao => {
-    botao.addEventListener('click', () => adicionarAoCarrinho(botao));
+    botao.addEventListener('click', () => {
+        adicionarAoCarrinho(botao);
+    });
 });
 
 function abrirCarrinho() {
     document.getElementById('cart-sidebar').classList.add('active');
     document.getElementById('cart-overlay').classList.add('active');
+
     document.getElementById('cart-sidebar').setAttribute('aria-hidden', 'false');
+
     document.body.style.overflow = 'hidden';
+
     atualizarCarrinho();
 }
 
 function fecharCarrinho() {
     document.getElementById('cart-sidebar').classList.remove('active');
     document.getElementById('cart-overlay').classList.remove('active');
+
     document.getElementById('cart-sidebar').setAttribute('aria-hidden', 'true');
+
     document.body.style.overflow = '';
 }
 
 function formatarMoeda(valor) {
     return Number(valor).toLocaleString('pt-BR', {
-        style:'currency',
-        currency:'BRL'
+        style: 'currency',
+        currency: 'BRL'
+    });
+}
+
+/* ESCAPAR TEXTO INSERIDO NO HTML DO CARRINHO */
+function escaparHTML(valor) {
+    return String(valor).replace(/[&<>"']/g, caractere => {
+        const entidades = {
+            '&': '&amp;',
+            '<': '&lt;',
+            '>': '&gt;',
+            '"': '&quot;',
+            "'": '&#039;'
+        };
+
+        return entidades[caractere];
     });
 }
 
@@ -1031,8 +1344,15 @@ function atualizarCarrinho() {
     const contador = document.getElementById('cart-count');
     const totalElemento = document.getElementById('cart-total');
 
-    const quantidadeTotal = carrinho.reduce((soma, produto) => soma + produto.quantidade, 0);
-    const valorTotal = carrinho.reduce((soma, produto) => soma + produto.preco * produto.quantidade, 0);
+    const quantidadeTotal = carrinho.reduce(
+        (soma, produto) => soma + produto.quantidade,
+        0
+    );
+
+    const valorTotal = carrinho.reduce(
+        (soma, produto) => soma + produto.preco * produto.quantidade,
+        0
+    );
 
     contador.textContent = quantidadeTotal;
     totalElemento.textContent = formatarMoeda(valorTotal);
@@ -1050,16 +1370,39 @@ function atualizarCarrinho() {
 
     container.innerHTML = carrinho.map((produto, index) => `
         <div class="cart-product">
-            <img src="${produto.imagem}" alt="${produto.nome}">
+            <img
+                src="${escaparHTML(produto.imagem)}"
+                alt="${escaparHTML(produto.nome)}"
+            >
+
             <div class="cart-product-info">
-                <h3>${produto.nome}</h3>
-                <strong>${formatarMoeda(produto.preco * produto.quantidade)}</strong>
+                <h3>${escaparHTML(produto.nome)}</h3>
+
+                <strong>
+                    ${formatarMoeda(produto.preco * produto.quantidade)}
+                </strong>
+
                 <div class="cart-quantity">
-                    <button type="button" onclick="alterarQuantidade(${index}, -1)">−</button>
+                    <button
+                        type="button"
+                        onclick="alterarQuantidade(${index}, -1)"
+                        aria-label="Diminuir quantidade"
+                    >−</button>
+
                     <span>${produto.quantidade}</span>
-                    <button type="button" onclick="alterarQuantidade(${index}, 1)">+</button>
+
+                    <button
+                        type="button"
+                        onclick="alterarQuantidade(${index}, 1)"
+                        aria-label="Aumentar quantidade"
+                    >+</button>
                 </div>
-                <button type="button" class="remove-product" onclick="removerProduto(${index})">
+
+                <button
+                    type="button"
+                    class="remove-product"
+                    onclick="removerProduto(${index})"
+                >
                     <i class="fa-solid fa-trash"></i> Remover
                 </button>
             </div>
@@ -1081,23 +1424,46 @@ function alterarQuantidade(index, variacao) {
 
 function removerProduto(index) {
     if (!carrinho[index]) return;
+
+    const nome = carrinho[index].nome;
+
     carrinho.splice(index, 1);
     salvarCarrinho();
+
+    mostrarAviso(
+        `${nome} foi removido da sua sacola.`,
+        'info',
+        'Produto removido'
+    );
 }
 
 function finalizarCompra() {
     if (!carrinho.length) {
-        alert('Sua sacola está vazia!');
+        mostrarAviso(
+            'Adicione pelo menos um produto antes de continuar.',
+            'info',
+            'Sua sacola está vazia'
+        );
         return;
     }
 
-    alert('Carrinho pronto! A próxima etapa é integrar o checkout/pagamento.');
+    mostrarAviso(
+        'Sua sacola está pronta. O checkout e o pagamento ainda precisam ser configurados.',
+        'info',
+        'Checkout não configurado'
+    );
 }
 
 /* NEWSLETTER */
 function inscrever(event) {
     event.preventDefault();
-    alert('Inscrição realizada com sucesso!');
+
+    mostrarAviso(
+        'Sua inscrição foi realizada com sucesso!',
+        'sucesso',
+        'Bem-vindo à VÉRTICE!'
+    );
+
     event.target.reset();
 }
 
@@ -1108,7 +1474,7 @@ async function atualizarPerfil() {
     const avatarElemento = document.getElementById('profile-avatar');
 
     try {
-        const {data, error} = await supabaseClient.auth.getUser();
+        const { data, error } = await supabaseClient.auth.getUser();
 
         if (error) throw error;
 
@@ -1126,22 +1492,18 @@ async function atualizarPerfil() {
             return;
         }
 
-        // O e-mail vem diretamente da autenticação.
         emailElemento.textContent = user.email || '';
 
-        // Recupera o nome dos metadados do cadastro.
         let nome = user.user_metadata?.full_name || '';
 
-        // Mostra os dados sem depender da tabela profiles.
         nomeElemento.textContent = nome || 'Cliente';
         avatarElemento.textContent = (nome || 'C').charAt(0).toUpperCase();
 
         document.getElementById('edit-email').value = user.email || '';
         document.getElementById('edit-name').value = nome;
 
-        // Busca informações complementares na tabela.
         try {
-            const {data:perfil, error:erroPerfil} = await supabaseClient
+            const { data: perfil, error: erroPerfil } = await supabaseClient
                 .from('profiles')
                 .select('full_name, phone')
                 .eq('id', user.id)
@@ -1166,6 +1528,7 @@ async function atualizarPerfil() {
 
         nomeElemento.textContent = nome;
         avatarElemento.textContent = nome.charAt(0).toUpperCase();
+
         document.getElementById('edit-name').value = nome;
 
     } catch (erro) {
@@ -1176,10 +1539,14 @@ async function atualizarPerfil() {
 
 function alternarEdicao() {
     const formulario = document.getElementById('profile-form');
+
     formulario.classList.toggle('active');
 
     if (formulario.classList.contains('active')) {
-        formulario.scrollIntoView({behavior:'smooth',block:'nearest'});
+        formulario.scrollIntoView({
+            behavior: 'smooth',
+            block: 'nearest'
+        });
     }
 }
 
@@ -1188,13 +1555,16 @@ async function abrirPerfil() {
 
     document.getElementById('profile-sidebar').classList.add('active');
     document.getElementById('profile-overlay').classList.add('active');
+
     document.body.style.overflow = 'hidden';
 }
 
 function fecharPerfil() {
     document.getElementById('profile-sidebar').classList.remove('active');
     document.getElementById('profile-overlay').classList.remove('active');
+
     document.body.style.overflow = '';
+
     document.getElementById('profile-form').classList.remove('active');
 }
 
@@ -1209,28 +1579,35 @@ async function salvarPerfil(event) {
     mensagem.textContent = '';
 
     try {
-        const {data:{user}, error} = await supabaseClient.auth.getUser();
+        const { data: { user }, error } = await supabaseClient.auth.getUser();
 
         if (error) throw error;
-        if (!user) throw new Error('Você precisa entrar na sua conta.');
+
+        if (!user) {
+            throw new Error('Você precisa entrar na sua conta.');
+        }
 
         const nome = document.getElementById('edit-name').value.trim();
         const telefone = document.getElementById('edit-phone').value.trim();
 
-        if (!nome) throw new Error('Digite seu nome.');
+        if (!nome) {
+            throw new Error('Digite seu nome.');
+        }
 
-        const {error:erroAtualizacao} = await supabaseClient
+        const { error: erroAtualizacao } = await supabaseClient
             .from('profiles')
             .upsert({
-                id:user.id,
-                full_name:nome,
-                phone:telefone
+                id: user.id,
+                full_name: nome,
+                phone: telefone
             });
 
         if (erroAtualizacao) throw erroAtualizacao;
 
-        const {error:erroMetadata} = await supabaseClient.auth.updateUser({
-            data:{full_name:nome}
+        const { error: erroMetadata } = await supabaseClient.auth.updateUser({
+            data: {
+                full_name: nome
+            }
         });
 
         if (erroMetadata) {
@@ -1238,11 +1615,28 @@ async function salvarPerfil(event) {
         }
 
         await atualizarPerfil();
+
         mensagem.textContent = 'Informações atualizadas com sucesso!';
+
+        mostrarAviso(
+            'Seus dados foram atualizados com sucesso.',
+            'sucesso',
+            'Perfil atualizado!'
+        );
 
     } catch (erro) {
         console.error('Erro ao salvar perfil:', erro);
-        mensagem.textContent = erro.message || 'Não foi possível atualizar seus dados.';
+
+        const mensagemErro = erro.message || 'Não foi possível atualizar seus dados.';
+
+        mensagem.textContent = mensagemErro;
+
+        mostrarAviso(
+            mensagemErro,
+            'erro',
+            'Erro ao salvar'
+        );
+
     } finally {
         botao.disabled = false;
         botao.textContent = 'Salvar alterações';
@@ -1252,25 +1646,37 @@ async function salvarPerfil(event) {
 async function sairPerfil() {
     if (!confirm('Deseja realmente sair da sua conta?')) return;
 
-    const {error} = await supabaseClient.auth.signOut();
+    try {
+        const { error } = await supabaseClient.auth.signOut();
 
-    if (error) {
-        alert('Não foi possível sair da conta.');
-        console.error(error);
-        return;
+        if (error) throw error;
+
+        fecharPerfil();
+
+        await atualizarPerfil();
+        await atualizarBotoesUsuario();
+
+        mostrarAviso(
+            'Você saiu da sua conta com segurança.',
+            'sucesso',
+            'Até logo!'
+        );
+
+    } catch (erro) {
+        console.error('Erro ao sair da conta:', erro);
+
+        mostrarAviso(
+            'Não foi possível sair da sua conta. Tente novamente.',
+            'erro',
+            'Erro ao sair'
+        );
     }
-
-    fecharPerfil();
-    await atualizarPerfil();
-    await atualizarBotoesUsuario();
-
-    alert('Você saiu da sua conta.');
 }
 
 /* BOTÕES ENTRAR E PERFIL */
 async function atualizarBotoesUsuario() {
     try {
-        const {data:{user}, error} = await supabaseClient.auth.getUser();
+        const { data: { user }, error } = await supabaseClient.auth.getUser();
 
         if (error) throw error;
 
@@ -1308,7 +1714,11 @@ supabaseClient.auth.onAuthStateChange((event, session) => {
         botaoPerfil.style.display = 'flex';
     }
 
-    if (event === 'SIGNED_IN' || event === 'SIGNED_OUT' || event === 'USER_UPDATED') {
+    if (
+        event === 'SIGNED_IN' ||
+        event === 'SIGNED_OUT' ||
+        event === 'USER_UPDATED'
+    ) {
         setTimeout(() => {
             atualizarPerfil();
             atualizarBotoesUsuario();
