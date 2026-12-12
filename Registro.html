@@ -176,24 +176,9 @@
 
     </div>
 
-    <script>
-        const form = document.getElementById('formCadastro');
-
-        form.addEventListener('submit', function(event) {
-            event.preventDefault();
-
-            const senha = document.getElementById('senha').value;
-            const confirmar = document.getElementById('confirmar').value;
-
-            if (senha !== confirmar) {
-                alert('As senhas não coincidem!');
-                return;
-            }
-
-            alert('Cadastro realizado com sucesso!');
-            form.reset();
-        });
-    </script>
+   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js"></script>
+<script src="js/cadastro.js"></script>
 
 </body>
 </html>

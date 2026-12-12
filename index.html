@@ -151,6 +151,44 @@ header {
     gap:22px;
 }
 
+/* BOTÃO DE LOGIN */
+
+.login-button {
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:9px;
+    padding:12px 19px;
+    background:var(--accent);
+    color:#111;
+    border:1px solid var(--accent);
+    border-radius:4px;
+    font-size:10px;
+    font-weight:900;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    transition:.25s;
+    white-space:nowrap;
+}
+
+.login-button:hover {
+    background:transparent;
+    color:var(--accent);
+    transform:translateY(-2px);
+}
+
+.login-button i {
+    font-size:13px;
+}
+
+@media(max-width:600px) {
+    .login-button {
+        padding:10px 12px;
+        font-size:9px;
+        gap:6px;
+    }
+}
+
 .action-button {
     background:transparent;
     border:none;
@@ -1296,6 +1334,8 @@ footer {
         height:175px;
     }
 }
+
+
 </style>
 </head>
 
@@ -1322,6 +1362,11 @@ footer {
 
             <!-- BOTÕES DO CABEÇALHO -->
             <div class="header-actions">
+
+                <a href="login.html" class="login-button">
+    <i class="fa-solid fa-right-to-bracket"></i>
+    Entrar
+</a>
 
                 <button class="action-button" aria-label="Minha conta" onclick="abrirPerfil()">
                     <i class="fa-regular fa-user"></i>
@@ -1780,6 +1825,9 @@ footer {
     </div>
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js"></script>
+
 <script>
 
 /* TEMA CLARO / ESCURO */
@@ -2148,49 +2196,53 @@ function inscrever(event) {
 
 /* PERFIL DO USUÁRIO */
 
-const CHAVE_PERFIL = 'verticePerfil';
 
-function carregarPerfil() {
-    try {
-        return JSON.parse(localStorage.getItem(CHAVE_PERFIL)) || {
-            nome:'Visitante',
-            email:'',
-            telefone:''
-        };
+/* PERFIL INTEGRADO AO SUPABASE */
 
-    } catch {
-        return {
-            nome:'Visitante',
-            email:'',
-            telefone:''
-        };
+async function atualizarPerfil() {
+    const { data: { user }, error } = await supabaseClient.auth.getUser();
+
+    const nomeElemento = document.getElementById('profile-name');
+    const emailElemento = document.getElementById('profile-email');
+    const avatarElemento = document.getElementById('profile-avatar');
+
+    if (error || !user) {
+        nomeElemento.textContent = 'Visitante';
+        emailElemento.textContent = 'Adicione seus dados pessoais';
+        avatarElemento.textContent = 'V';
+
+        return;
     }
+
+    // Busca os dados do cliente na tabela profiles
+    const { data: perfil, error: erroPerfil } = await supabaseClient
+        .from('profiles')
+        .select('full_name, phone')
+        .eq('id', user.id)
+        .maybeSingle();
+
+    if (erroPerfil) {
+        console.error('Erro ao buscar perfil:', erroPerfil);
+    }
+
+    const nome = perfil?.full_name ||
+                 user.user_metadata?.full_name ||
+                 'Cliente';
+
+    nomeElemento.textContent = nome;
+    emailElemento.textContent = user.email || '';
+
+    avatarElemento.textContent =
+        nome.trim().charAt(0).toUpperCase();
+
+    // Preenche o formulário de edição
+    document.getElementById('edit-name').value = nome;
+    document.getElementById('edit-email').value = user.email || '';
+    document.getElementById('edit-phone').value = perfil?.phone || '';
 }
 
-function atualizarPerfil() {
-    const perfil = carregarPerfil();
-
-    document.getElementById('profile-name').textContent =
-        perfil.nome || 'Visitante';
-
-    document.getElementById('profile-email').textContent =
-        perfil.email || 'Adicione seus dados pessoais';
-
-    document.getElementById('profile-avatar').textContent =
-        (perfil.nome || 'V').trim().charAt(0).toUpperCase();
-
-    document.getElementById('edit-name').value =
-        perfil.nome || '';
-
-    document.getElementById('edit-email').value =
-        perfil.email || '';
-
-    document.getElementById('edit-phone').value =
-        perfil.telefone || '';
-}
-
-function abrirPerfil() {
-    atualizarPerfil();
+async function abrirPerfil() {
+    await atualizarPerfil();
 
     document.getElementById('profile-sidebar').classList.add('active');
     document.getElementById('profile-overlay').classList.add('active');
@@ -2205,57 +2257,69 @@ function fecharPerfil() {
     document.body.style.overflow = '';
 }
 
-function alternarEdicao() {
-    document.getElementById('profile-form').classList.toggle('active');
-}
-
-function salvarPerfil(event) {
+// Salvar alterações diretamente no Supabase
+async function salvarPerfil(event) {
     event.preventDefault();
 
-    const perfil = {
-        nome:document.getElementById('edit-name').value.trim(),
-        email:document.getElementById('edit-email').value.trim(),
-        telefone:document.getElementById('edit-phone').value.trim()
-    };
+    const { data: { user }, error } = await supabaseClient.auth.getUser();
 
-    if (!perfil.nome) {
+    if (error || !user) {
+        alert('Você precisa entrar na sua conta.');
+        return;
+    }
+
+    const nome = document.getElementById('edit-name').value.trim();
+    const telefone = document.getElementById('edit-phone').value.trim();
+
+    if (!nome) {
         alert('Digite seu nome.');
         return;
     }
 
-    localStorage.setItem(
-        CHAVE_PERFIL,
-        JSON.stringify(perfil)
-    );
+    const { error: erroAtualizacao } = await supabaseClient
+        .from('profiles')
+        .update({
+            full_name: nome,
+            phone: telefone
+        })
+        .eq('id', user.id);
 
-    atualizarPerfil();
+    if (erroAtualizacao) {
+        console.error(erroAtualizacao);
+        alert('Não foi possível atualizar seus dados.');
+        return;
+    }
+
+    // Atualiza também os metadados do usuário
+    await supabaseClient.auth.updateUser({
+        data: { full_name: nome }
+    });
+
+    await atualizarPerfil();
 
     document.getElementById('profile-message').textContent =
         'Informações atualizadas com sucesso!';
-
-    setTimeout(() => {
-        document.getElementById('profile-message').textContent = '';
-    }, 3000);
 }
 
-function mostrarAviso(mensagem) {
-    alert(mensagem);
-}
+// Sair da conta usando Supabase Auth
+async function sairPerfil() {
+    if (!confirm('Deseja realmente sair da sua conta?')) return;
 
-function sairPerfil() {
-    if (confirm('Deseja realmente sair da sua conta?')) {
+    const { error } = await supabaseClient.auth.signOut();
 
-        localStorage.removeItem(CHAVE_PERFIL);
-
-        document.getElementById('profile-form').classList.remove('active');
-
-        atualizarPerfil();
-
-        fecharPerfil();
-
-        alert('Você saiu da sua conta.');
+    if (error) {
+        alert('Não foi possível sair da conta.');
+        console.error(error);
+        return;
     }
+
+    fecharPerfil();
+    await atualizarPerfil();
+
+    alert('Você saiu da sua conta.');
 }
+atualizarCarrinho();
+atualizarPerfil();
 
 /* TECLA ESC FECHA AS JANELAS */
 
@@ -2272,6 +2336,7 @@ atualizarCarrinho();
 atualizarPerfil();
 
 </script>
+
 
 </body>
 </html>
