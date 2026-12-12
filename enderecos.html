@@ -1,0 +1,943 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meus endereços | VÉRTICE</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        :root {
+            --bg: #101010;
+            --card: #181818;
+            --input: #202020;
+            --green: #d5ff00;
+            --white: #fff;
+            --gray: #999;
+            --border: #303030;
+        }
+
+        body {
+            min-height: 100vh;
+            background: var(--bg);
+            color: var(--white);
+        }
+
+        header {
+            height: 85px;
+            padding: 0 6%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            color: var(--white);
+            font-size: 25px;
+            font-weight: 900;
+            letter-spacing: 4px;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--green);
+        }
+
+        .voltar {
+            color: var(--gray);
+            text-decoration: none;
+            font-size: 13px;
+            transition: .2s;
+        }
+
+        .voltar:hover {
+            color: var(--green);
+        }
+
+        main {
+            width: min(100% - 40px, 950px);
+            margin: 55px auto;
+        }
+
+        .titulo {
+            margin-bottom: 30px;
+        }
+
+        .titulo small {
+            color: var(--green);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .titulo h1 {
+            font-size: 32px;
+            margin: 8px 0;
+            letter-spacing: -1px;
+        }
+
+        .titulo p {
+            color: var(--gray);
+            font-size: 14px;
+        }
+
+        .painel {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 27px;
+            margin-bottom: 25px;
+        }
+
+        .painel-topo {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 22px;
+        }
+
+        .painel-topo h2 {
+            font-size: 18px;
+        }
+
+        .btn {
+            border: 0;
+            border-radius: 6px;
+            padding: 12px 17px;
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .btn-principal {
+            background: var(--green);
+            color: #101010;
+        }
+
+        .btn-principal:hover {
+            background: #e5ff59;
+            transform: translateY(-1px);
+        }
+
+        .btn-secundario {
+            background: #292929;
+            color: white;
+            border: 1px solid #404040;
+        }
+
+        .btn-secundario:hover {
+            border-color: var(--green);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 17px;
+        }
+
+        .campo {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .campo.largo {
+            grid-column: 1 / -1;
+        }
+
+        .campo label {
+            color: #ddd;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .campo input {
+            width: 100%;
+            height: 45px;
+            padding: 0 13px;
+            background: var(--input);
+            border: 1px solid #383838;
+            border-radius: 6px;
+            outline: none;
+            color: white;
+            font-size: 13px;
+        }
+
+        .campo input:focus {
+            border-color: var(--green);
+            box-shadow: 0 0 0 3px #d5ff0018;
+        }
+
+        .campo input::placeholder {
+            color: #777;
+        }
+
+        .principal-check {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            color: var(--gray);
+            font-size: 13px;
+            margin-top: 20px;
+        }
+
+        .principal-check input {
+            accent-color: var(--green);
+        }
+
+        .acoes-form {
+            display: flex;
+            gap: 10px;
+            margin-top: 23px;
+        }
+
+        .enderecos-lista {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .endereco-card {
+            background: #202020;
+            border: 1px solid #353535;
+            border-radius: 9px;
+            padding: 20px;
+        }
+
+        .endereco-card.principal {
+            border-color: #718600;
+        }
+
+        .endereco-topo {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .endereco-topo h3 {
+            font-size: 15px;
+        }
+
+        .selo {
+            color: var(--green);
+            background: #d5ff0015;
+            padding: 5px 8px;
+            border-radius: 4px;
+            font-size: 9px;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        .endereco-card p {
+            color: #aaa;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        .endereco-card .destinatario {
+            color: white;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .acoes-card {
+            display: flex;
+            gap: 15px;
+            border-top: 1px solid #383838;
+            padding-top: 14px;
+            margin-top: 16px;
+        }
+
+        .acoes-card button {
+            border: 0;
+            background: none;
+            color: var(--green);
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .acoes-card .excluir {
+            color: #ff6969;
+        }
+
+        .vazio {
+            color: var(--gray);
+            text-align: center;
+            padding: 35px 15px;
+            border: 1px dashed #3a3a3a;
+            border-radius: 8px;
+            font-size: 13px;
+        }
+
+        #notificacoes {
+            position: fixed;
+            top: 22px;
+            right: 22px;
+            z-index: 9999;
+        }
+
+        .toast {
+            background: #202020;
+            border: 1px solid #383838;
+            border-left: 4px solid var(--green);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 7px;
+            font-size: 13px;
+            box-shadow: 0 10px 30px #0008;
+            animation: entrar .25s ease;
+        }
+
+        .toast.erro {
+            border-left-color: #ff5555;
+        }
+
+        @keyframes entrar {
+            from { opacity: 0; transform: translateX(15px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .oculto {
+            display: none !important;
+        }
+
+        @media(max-width: 650px) {
+            header {
+                padding: 0 20px;
+            }
+
+            main {
+                margin: 35px auto;
+            }
+
+            .titulo h1 {
+                font-size: 27px;
+            }
+
+            .painel {
+                padding: 20px;
+            }
+
+            .form-grid,
+            .enderecos-lista {
+                grid-template-columns: 1fr;
+            }
+
+            .campo.largo {
+                grid-column: auto;
+            }
+
+            .painel-topo {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+
+
+/* BOTÃO DE TEMA */
+
+.header-acoes {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.btn-tema {
+    background: var(--input);
+    color: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px 14px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.btn-tema:hover {
+    border-color: var(--green);
+    color: var(--green);
+}
+
+/* TRANSIÇÃO ENTRE TEMAS */
+
+body,
+header,
+.painel,
+.endereco-card,
+.campo input,
+.btn-secundario,
+.btn-tema,
+.vazio,
+.toast {
+    transition: background-color .25s, color .25s, border-color .25s;
+}
+
+/* TEMA CLARO */
+
+body[data-theme="light"] {
+    --bg: #f4f4f4;
+    --card: #ffffff;
+    --input: #f1f1f1;
+    --white: #171717;
+    --gray: #666666;
+    --border: #dddddd;
+    background: var(--bg);
+    color: var(--white);
+}
+
+body[data-theme="light"] header {
+    border-bottom-color: var(--border);
+}
+
+body[data-theme="light"] .painel {
+    background: var(--card);
+    border-color: var(--border);
+}
+
+body[data-theme="light"] .campo label {
+    color: #333333;
+}
+
+body[data-theme="light"] .campo input {
+    background: var(--input);
+    color: #171717;
+    border-color: #d5d5d5;
+}
+
+body[data-theme="light"] .campo input::placeholder {
+    color: #888888;
+}
+
+body[data-theme="light"] .endereco-card {
+    background: #fafafa;
+    border-color: #dddddd;
+}
+
+body[data-theme="light"] .endereco-card .destinatario {
+    color: #171717;
+}
+
+body[data-theme="light"] .endereco-card p {
+    color: #666666;
+}
+
+body[data-theme="light"] .acoes-card {
+    border-top-color: #dddddd;
+}
+
+body[data-theme="light"] .btn-secundario {
+    background: #eeeeee;
+    color: #171717;
+    border-color: #d5d5d5;
+}
+
+body[data-theme="light"] .vazio {
+    border-color: #cccccc;
+    color: #666666;
+}
+
+body[data-theme="light"] .toast {
+    background: #ffffff;
+    color: #171717;
+    border-color: #dddddd;
+    border-left-color: var(--green);
+    box-shadow: 0 10px 30px #0002;
+}
+
+body[data-theme="light"] .toast.erro {
+    border-left-color: #ff5555;
+}
+
+body[data-theme="light"] .btn-tema {
+    background: #ffffff;
+    color: #171717;
+    border-color: #dddddd;
+}
+
+@media(max-width: 650px) {
+    .header-acoes {
+        gap: 10px;
+    }
+
+    .btn-tema {
+        padding: 9px 10px;
+        font-size: 11px;
+    }
+}
+
+    </style>
+</head>
+
+<body>
+
+   <header>
+    <a href="index.html" class="logo">VÉRTICE<span>.</span></a>
+
+    <div class="header-acoes">
+        <button id="alternarTema" class="btn-tema" type="button">
+            ☀ Tema claro
+        </button>
+
+        <a href="index.html" class="voltar">← Voltar para a loja</a>
+    </div>
+</header>
+
+    <main>
+        <section class="titulo">
+            <small>Minha conta</small>
+            <h1>Meus endereços</h1>
+            <p>Gerencie os endereços utilizados nas suas entregas.</p>
+        </section>
+
+        <section class="painel">
+            <div class="painel-topo">
+                <h2 id="tituloFormulario">Adicionar endereço</h2>
+                <button class="btn btn-principal" id="btnNovo" type="button">
+                    + Novo endereço
+                </button>
+            </div>
+
+            <form id="formEndereco" class="oculto">
+                <input type="hidden" id="enderecoId">
+
+                <div class="form-grid">
+                    <div class="campo">
+                        <label for="tituloEndereco">Identificação</label>
+                        <input id="tituloEndereco" placeholder="Ex.: Minha casa" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="destinatario">Nome do destinatário</label>
+                        <input id="destinatario" placeholder="Nome completo" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="cep">CEP</label>
+                        <input id="cep" placeholder="00000-000" maxlength="9" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="rua">Rua / Avenida</label>
+                        <input id="rua" placeholder="Nome da rua" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="numero">Número</label>
+                        <input id="numero" placeholder="Número" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="complemento">Complemento</label>
+                        <input id="complemento" placeholder="Apto, bloco, casa...">
+                    </div>
+
+                    <div class="campo">
+                        <label for="bairro">Bairro</label>
+                        <input id="bairro" placeholder="Bairro" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="cidade">Cidade</label>
+                        <input id="cidade" placeholder="Cidade" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="estado">Estado (UF)</label>
+                        <input id="estado" placeholder="SP" maxlength="2" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="referencia">Ponto de referência</label>
+                        <input id="referencia" placeholder="Próximo a...">
+                    </div>
+                </div>
+
+                <label class="principal-check">
+                    <input type="checkbox" id="enderecoPrincipal">
+                    Definir como endereço principal
+                </label>
+
+                <div class="acoes-form">
+                    <button type="submit" class="btn btn-principal" id="btnSalvar">
+                        Salvar endereço
+                    </button>
+                    <button type="button" class="btn btn-secundario" id="btnCancelar">
+                        Cancelar
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <section class="painel">
+            <div class="painel-topo">
+                <h2>Endereços cadastrados</h2>
+            </div>
+
+            <div id="listaEnderecos">
+                <div class="vazio">Carregando seus endereços...</div>
+            </div>
+        </section>
+    </main>
+
+    <div id="notificacoes"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+
+    <script>
+        const form = document.getElementById("formEndereco");
+        const lista = document.getElementById("listaEnderecos");
+        const btnNovo = document.getElementById("btnNovo");
+
+        let usuarioAtual = null;
+        let enderecos = [];
+
+        function aviso(mensagem, tipo = "sucesso") {
+            const toast = document.createElement("div");
+            toast.className = "toast " + (tipo === "erro" ? "erro" : "");
+            toast.textContent = mensagem;
+
+            document.getElementById("notificacoes").appendChild(toast);
+
+            setTimeout(() => toast.remove(), 3500);
+        }
+
+        function valor(id) {
+            return document.getElementById(id).value.trim();
+        }
+
+        function preencher(id, conteudo) {
+            document.getElementById(id).value = conteudo || "";
+        }
+
+        function abrirFormulario(endereco = null) {
+            form.classList.remove("oculto");
+
+            document.getElementById("tituloFormulario").textContent =
+                endereco ? "Editar endereço" : "Adicionar endereço";
+
+            document.getElementById("btnSalvar").textContent =
+                endereco ? "Salvar alterações" : "Salvar endereço";
+
+            preencher("enderecoId", endereco?.id);
+            preencher("tituloEndereco", endereco?.title || "Minha casa");
+            preencher("destinatario", endereco?.recipient);
+            preencher("cep", endereco?.cep);
+            preencher("rua", endereco?.street);
+            preencher("numero", endereco?.number);
+            preencher("complemento", endereco?.complement);
+            preencher("bairro", endereco?.neighborhood);
+            preencher("cidade", endereco?.city);
+            preencher("estado", endereco?.state);
+            preencher("referencia", endereco?.reference);
+
+            document.getElementById("enderecoPrincipal").checked =
+                endereco?.is_default || false;
+
+            form.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+
+        function fecharFormulario() {
+            form.reset();
+            preencher("enderecoId", "");
+            form.classList.add("oculto");
+            document.getElementById("tituloFormulario").textContent =
+                "Adicionar endereço";
+        }
+
+        async function carregarEnderecos() {
+            const { data, error } = await supabaseClient
+                .from("addresses")
+                .select("*")
+                .eq("user_id", usuarioAtual.id)
+                .order("is_default", { ascending: false })
+                .order("created_at", { ascending: false });
+
+            if (error) {
+                console.error(error);
+                lista.innerHTML = '<div class="vazio">Não foi possível carregar seus endereços.</div>';
+                aviso("Erro ao carregar endereços.", "erro");
+                return;
+            }
+
+            enderecos = data || [];
+            renderizarEnderecos();
+        }
+
+        function renderizarEnderecos() {
+            if (!enderecos.length) {
+                lista.innerHTML = '<div class="vazio">Você ainda não cadastrou nenhum endereço.</div>';
+                return;
+            }
+
+            lista.innerHTML = "";
+
+            const grade = document.createElement("div");
+            grade.className = "enderecos-lista";
+
+            enderecos.forEach(endereco => {
+                const card = document.createElement("article");
+                card.className = "endereco-card" +
+                    (endereco.is_default ? " principal" : "");
+
+                const topo = document.createElement("div");
+                topo.className = "endereco-topo";
+
+                const titulo = document.createElement("h3");
+                titulo.textContent = endereco.title;
+
+                topo.appendChild(titulo);
+
+                if (endereco.is_default) {
+                    const selo = document.createElement("span");
+                    selo.className = "selo";
+                    selo.textContent = "Principal";
+                    topo.appendChild(selo);
+                }
+
+                const dados = document.createElement("div");
+                const p = document.createElement("p");
+                p.className = "destinatario";
+                p.textContent = endereco.recipient;
+                dados.appendChild(p);
+
+                const linhas = [
+                    endereco.street + ", " + endereco.number,
+                    endereco.complement,
+                    endereco.neighborhood,
+                    endereco.city + " - " + endereco.state,
+                    "CEP: " + endereco.cep,
+                    endereco.reference ? "Referência: " + endereco.reference : ""
+                ].filter(Boolean);
+
+                linhas.forEach(linha => {
+                    const linhaElemento = document.createElement("p");
+                    linhaElemento.textContent = linha;
+                    dados.appendChild(linhaElemento);
+                });
+
+                const acoes = document.createElement("div");
+                acoes.className = "acoes-card";
+
+                const editar = document.createElement("button");
+                editar.textContent = "Editar";
+                editar.addEventListener("click", () => abrirFormulario(endereco));
+
+                const excluir = document.createElement("button");
+                excluir.className = "excluir";
+                excluir.textContent = "Excluir";
+                excluir.addEventListener("click", () => excluirEndereco(endereco.id));
+
+                acoes.append(editar, excluir);
+
+                if (!endereco.is_default) {
+                    const principal = document.createElement("button");
+                    principal.textContent = "Tornar principal";
+                    principal.addEventListener("click", () => definirPrincipal(endereco.id));
+                    acoes.appendChild(principal);
+                }
+
+                card.append(topo, dados, acoes);
+                grade.appendChild(card);
+            });
+
+            lista.appendChild(grade);
+        }
+
+        async function salvarEndereco(event) {
+            event.preventDefault();
+
+            const id = valor("enderecoId");
+            const principal = document.getElementById("enderecoPrincipal").checked;
+
+            const endereco = {
+                user_id: usuarioAtual.id,
+                title: valor("tituloEndereco"),
+                recipient: valor("destinatario"),
+                cep: valor("cep"),
+                street: valor("rua"),
+                number: valor("numero"),
+                complement: valor("complemento"),
+                neighborhood: valor("bairro"),
+                city: valor("cidade"),
+                state: valor("estado").toUpperCase(),
+                reference: valor("referencia"),
+                is_default: principal
+            };
+
+            const botao = document.getElementById("btnSalvar");
+            botao.disabled = true;
+            botao.textContent = "Salvando...";
+
+            try {
+                if (principal) {
+                    const { error: erroPrincipal } = await supabaseClient
+                        .from("addresses")
+                        .update({ is_default: false })
+                        .eq("user_id", usuarioAtual.id);
+
+                    if (erroPrincipal) throw erroPrincipal;
+                }
+
+                let resultado;
+
+                if (id) {
+                    resultado = await supabaseClient
+                        .from("addresses")
+                        .update(endereco)
+                        .eq("id", id)
+                        .eq("user_id", usuarioAtual.id);
+                } else {
+                    resultado = await supabaseClient
+                        .from("addresses")
+                        .insert(endereco);
+                }
+
+                if (resultado.error) throw resultado.error;
+
+                aviso(id ? "Endereço atualizado!" : "Endereço cadastrado!");
+                fecharFormulario();
+                await carregarEnderecos();
+
+            } catch (error) {
+                console.error(error);
+                aviso("Não foi possível salvar o endereço.", "erro");
+            } finally {
+                botao.disabled = false;
+                botao.textContent = id ? "Salvar alterações" : "Salvar endereço";
+            }
+        }
+
+        async function excluirEndereco(id) {
+            if (!confirm("Deseja realmente excluir este endereço?")) return;
+
+            const { error } = await supabaseClient
+                .from("addresses")
+                .delete()
+                .eq("id", id)
+                .eq("user_id", usuarioAtual.id);
+
+            if (error) {
+                console.error(error);
+                aviso("Não foi possível excluir o endereço.", "erro");
+                return;
+            }
+
+            aviso("Endereço excluído.");
+            await carregarEnderecos();
+        }
+
+        async function definirPrincipal(id) {
+            const { error: erroLimpar } = await supabaseClient
+                .from("addresses")
+                .update({ is_default: false })
+                .eq("user_id", usuarioAtual.id);
+
+            if (erroLimpar) {
+                aviso("Não foi possível atualizar o endereço principal.", "erro");
+                return;
+            }
+
+            const { error } = await supabaseClient
+                .from("addresses")
+                .update({ is_default: true })
+                .eq("id", id)
+                .eq("user_id", usuarioAtual.id);
+
+            if (error) {
+                aviso("Não foi possível definir o endereço principal.", "erro");
+                return;
+            }
+
+            aviso("Endereço principal atualizado!");
+            await carregarEnderecos();
+        }
+
+        btnNovo.addEventListener("click", () => abrirFormulario());
+        document.getElementById("btnCancelar").addEventListener("click", fecharFormulario);
+        form.addEventListener("submit", salvarEndereco);
+
+        document.getElementById("cep").addEventListener("input", event => {
+            let cep = event.target.value.replace(/\D/g, "").slice(0, 8);
+            if (cep.length > 5) cep = cep.slice(0, 5) + "-" + cep.slice(5);
+            event.target.value = cep;
+        });
+
+       
+async function iniciarPagina() {
+    if (typeof supabaseClient === "undefined") {
+        aviso("A conexão com o Supabase não foi encontrada.", "erro");
+        lista.innerHTML = '<div class="vazio">Verifique o arquivo js/supabase.js.</div>';
+        return;
+    }
+
+    try {
+        const { data, error } = await supabaseClient.auth.getUser();
+
+        if (error || !data.user) {
+            window.location.href = "login.html";
+            return;
+        }
+
+        usuarioAtual = data.user;
+        await carregarEnderecos();
+
+    } catch (error) {
+        console.error("Erro ao iniciar a página:", error);
+        aviso("Erro ao conectar com o Supabase.", "erro");
+    }
+}
+
+iniciarPagina();
+
+
+// SISTEMA DE TEMA CLARO E ESCURO
+
+const botaoTema = document.getElementById("alternarTema");
+
+function aplicarTema(tema) {
+    document.body.setAttribute("data-theme", tema);
+
+    if (tema === "light") {
+        botaoTema.textContent = "☾ Tema escuro";
+    } else {
+        botaoTema.textContent = "☀ Tema claro";
+    }
+
+    localStorage.setItem("verticeTema", tema);
+}
+
+const temaSalvo = localStorage.getItem("verticeTema") || "dark";
+
+aplicarTema(temaSalvo);
+
+botaoTema.addEventListener("click", () => {
+    const temaAtual = document.body.getAttribute("data-theme");
+
+    aplicarTema(temaAtual === "dark" ? "light" : "dark");
+});
+
+
+    </script>
+
+</body>
+</html>
