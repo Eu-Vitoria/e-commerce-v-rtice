@@ -1446,11 +1446,8 @@ function finalizarCompra() {
         return;
     }
 
-    mostrarAviso(
-        'Sua sacola está pronta. O checkout e o pagamento ainda precisam ser configurados.',
-        'info',
-        'Checkout não configurado'
-    );
+    salvarCarrinho();
+    window.location.href = 'pagamento.html';
 }
 
 /* NEWSLETTER */

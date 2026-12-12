@@ -1,0 +1,1650 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VÉRTICE | Finalizar compra</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+:root {
+    --background:#101010;
+    --surface:#191919;
+    --surface-hover:#242424;
+    --text:#fff;
+    --secondary:#a5a5a5;
+    --border:#303030;
+    --accent:#d5ff00;
+    --input:#202020;
+    --button-text:#101010;
+}
+
+body.tema-claro {
+    --background:#f4f4f1;
+    --surface:#fff;
+    --surface-hover:#eeeeea;
+    --text:#151515;
+    --secondary:#737373;
+    --border:#deded8;
+    --accent:#b5dc00;
+    --input:#f4f4f1;
+    --button-text:#111;
+}
+
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body {
+    font-family:'DM Sans',sans-serif;
+    background:var(--background);
+    color:var(--text);
+    min-height:100vh;
+    transition:.3s;
+}
+
+button,input,select {
+    font:inherit;
+}
+
+button {
+    cursor:pointer;
+}
+
+a {
+    text-decoration:none;
+    color:inherit;
+}
+
+.container {
+    width:min(1150px,92%);
+    margin:auto;
+}
+
+/* HEADER */
+
+header {
+    border-bottom:1px solid var(--border);
+    background:var(--background);
+}
+
+.header-content {
+    min-height:85px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:20px;
+}
+
+.logo {
+    font-size:30px;
+    font-weight:900;
+    letter-spacing:-2px;
+}
+
+.logo span {
+    color:var(--accent);
+}
+
+.header-right {
+    display:flex;
+    align-items:center;
+    gap:20px;
+}
+
+.voltar {
+    color:var(--secondary);
+    font-size:12px;
+    font-weight:700;
+}
+
+.voltar:hover {
+    color:var(--accent);
+}
+
+.theme-button {
+    width:39px;
+    height:39px;
+    background:var(--surface);
+    color:var(--text);
+    border:1px solid var(--border);
+    border-radius:5px;
+}
+
+/* INTRODUÇÃO */
+
+.intro {
+    padding:45px 0 30px;
+}
+
+.intro span {
+    color:var(--accent);
+    font-size:10px;
+    font-weight:900;
+    letter-spacing:2px;
+}
+
+.intro h1 {
+    font-size:clamp(27px,4vw,39px);
+    font-weight:900;
+    text-transform:uppercase;
+    margin-top:9px;
+    letter-spacing:-1.5px;
+}
+
+.intro p {
+    color:var(--secondary);
+    font-size:13px;
+    margin-top:8px;
+}
+
+/* ETAPAS */
+
+.steps {
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-bottom:30px;
+    flex-wrap:wrap;
+}
+
+.step {
+    display:flex;
+    align-items:center;
+    gap:8px;
+    color:var(--secondary);
+    font-size:11px;
+    font-weight:700;
+}
+
+.step-number {
+    width:27px;
+    height:27px;
+    border-radius:50%;
+    display:grid;
+    place-items:center;
+    border:1px solid var(--border);
+    font-size:11px;
+}
+
+.step.active {
+    color:var(--accent);
+}
+
+.step.active .step-number {
+    background:var(--accent);
+    color:#111;
+    border-color:var(--accent);
+}
+
+.step-line {
+    width:35px;
+    height:1px;
+    background:var(--border);
+}
+
+/* LAYOUT */
+
+.checkout-grid {
+    display:grid;
+    grid-template-columns:minmax(0,1fr) 370px;
+    gap:25px;
+    align-items:start;
+    padding-bottom:70px;
+}
+
+.checkout-main {
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+}
+
+.card {
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:6px;
+    padding:25px;
+}
+
+.card-heading {
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-bottom:22px;
+}
+
+.card-heading i {
+    color:var(--accent);
+    font-size:19px;
+}
+
+.card-heading h2 {
+    font-size:15px;
+    font-weight:900;
+    text-transform:uppercase;
+}
+
+.card-heading p {
+    font-size:11px;
+    color:var(--secondary);
+    margin-top:4px;
+}
+
+/* ENDEREÇO */
+
+.address-select {
+    width:100%;
+    padding:14px;
+    border:1px solid var(--border);
+    background:var(--input);
+    color:var(--text);
+    border-radius:4px;
+    outline:none;
+    font-size:12px;
+}
+
+.address-select:focus {
+    border-color:var(--accent);
+}
+
+.address-info {
+    margin-top:15px;
+    padding:16px;
+    border:1px solid var(--border);
+    background:var(--background);
+    border-radius:4px;
+    font-size:12px;
+    line-height:1.8;
+    display:none;
+}
+
+.address-info strong {
+    display:block;
+    margin-bottom:5px;
+}
+
+.address-empty {
+    color:var(--secondary);
+    font-size:12px;
+    line-height:1.8;
+}
+
+.address-empty a {
+    color:var(--accent);
+    font-weight:800;
+}
+
+.address-loading {
+    color:var(--secondary);
+    font-size:12px;
+}
+
+/* PAGAMENTO */
+
+.payment-options {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:10px;
+    margin-bottom:20px;
+}
+
+.payment-option {
+    position:relative;
+}
+
+.payment-option input {
+    position:absolute;
+    opacity:0;
+    pointer-events:none;
+}
+
+.payment-option label {
+    min-height:100px;
+    padding:15px 8px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:9px;
+    border:1px solid var(--border);
+    border-radius:4px;
+    background:var(--background);
+    cursor:pointer;
+    transition:.2s;
+    text-align:center;
+}
+
+.payment-option label i {
+    font-size:22px;
+    color:var(--secondary);
+}
+
+.payment-option label span {
+    font-size:11px;
+    font-weight:800;
+}
+
+.payment-option input:checked + label {
+    border-color:var(--accent);
+    background:rgba(213,255,0,.06);
+}
+
+.payment-option input:checked + label i {
+    color:var(--accent);
+}
+
+.payment-panel {
+    display:none;
+    padding:20px;
+    border:1px solid var(--border);
+    background:var(--background);
+    border-radius:4px;
+}
+
+.payment-panel.active {
+    display:block;
+}
+
+.payment-panel h3 {
+    font-size:13px;
+    margin-bottom:9px;
+}
+
+.payment-panel p {
+    color:var(--secondary);
+    font-size:11px;
+    line-height:1.7;
+}
+
+.demo-warning {
+    display:flex;
+    gap:10px;
+    align-items:flex-start;
+    padding:13px;
+    background:rgba(213,255,0,.07);
+    border:1px solid rgba(213,255,0,.2);
+    border-radius:4px;
+    color:var(--secondary);
+    font-size:10px;
+    line-height:1.6;
+    margin-top:15px;
+}
+
+.demo-warning i {
+    color:var(--accent);
+    margin-top:2px;
+}
+
+/* PIX */
+
+.pix-area {
+    display:flex;
+    align-items:center;
+    gap:20px;
+    margin-top:17px;
+    flex-wrap:wrap;
+}
+
+.pix-illustration {
+    width:125px;
+    height:125px;
+    display:grid;
+    place-items:center;
+    background:white;
+    color:#111;
+    border-radius:5px;
+    font-size:58px;
+}
+
+.pix-code {
+    flex:1;
+    min-width:180px;
+}
+
+.pix-code label {
+    display:block;
+    font-size:10px;
+    font-weight:800;
+    margin-bottom:8px;
+}
+
+.pix-code input {
+    width:100%;
+    padding:12px;
+    background:var(--input);
+    border:1px solid var(--border);
+    color:var(--text);
+    font-size:11px;
+    outline:none;
+}
+
+.pix-code button {
+    margin-top:8px;
+    padding:10px 13px;
+    background:var(--accent);
+    color:#111;
+    border:none;
+    font-size:10px;
+    font-weight:900;
+}
+
+/* CARTÃO */
+
+.form-grid {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:13px;
+    margin-top:15px;
+}
+
+.field.full {
+    grid-column:1/-1;
+}
+
+.field label {
+    display:block;
+    font-size:10px;
+    font-weight:800;
+    color:var(--secondary);
+    margin-bottom:7px;
+    text-transform:uppercase;
+}
+
+.field input {
+    width:100%;
+    padding:13px;
+    background:var(--input);
+    border:1px solid var(--border);
+    border-radius:4px;
+    color:var(--text);
+    outline:none;
+    font-size:12px;
+}
+
+.field input:focus {
+    border-color:var(--accent);
+}
+
+/* BOLETO */
+
+.boleto-illustration {
+    margin-top:17px;
+    padding:20px;
+    background:var(--surface);
+    border:1px dashed var(--border);
+    text-align:center;
+}
+
+.boleto-illustration i {
+    color:var(--accent);
+    font-size:35px;
+    margin-bottom:10px;
+}
+
+.boleto-illustration strong {
+    display:block;
+    font-size:13px;
+}
+
+.boleto-illustration small {
+    display:block;
+    color:var(--secondary);
+    font-size:10px;
+    margin-top:7px;
+}
+
+/* RESUMO */
+
+.summary {
+    position:sticky;
+    top:20px;
+}
+
+.summary h2 {
+    font-size:16px;
+    font-weight:900;
+    text-transform:uppercase;
+    margin-bottom:20px;
+}
+
+.products-list {
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+    max-height:350px;
+    overflow-y:auto;
+}
+
+.product {
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.product img {
+    width:65px;
+    height:75px;
+    object-fit:cover;
+    background:var(--surface-hover);
+    border-radius:3px;
+}
+
+.product-details {
+    flex:1;
+    min-width:0;
+}
+
+.product-details strong {
+    display:block;
+    font-size:11px;
+    line-height:1.5;
+}
+
+.product-details small {
+    color:var(--secondary);
+    font-size:10px;
+}
+
+.product-price {
+    font-size:11px;
+    font-weight:800;
+    white-space:nowrap;
+}
+
+.summary-divider {
+    height:1px;
+    background:var(--border);
+    margin:20px 0;
+}
+
+.summary-row {
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+    font-size:11px;
+    margin-bottom:13px;
+    color:var(--secondary);
+}
+
+.summary-row strong {
+    color:var(--text);
+}
+
+.summary-total {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-size:13px;
+    font-weight:900;
+}
+
+.summary-total strong {
+    font-size:22px;
+    color:var(--accent);
+}
+
+.shipping-note {
+    margin-top:15px;
+    font-size:10px;
+    color:var(--secondary);
+    line-height:1.6;
+}
+
+.finish-button {
+    width:100%;
+    margin-top:22px;
+    padding:17px;
+    background:var(--accent);
+    color:#111;
+    border:none;
+    border-radius:3px;
+    font-size:11px;
+    font-weight:900;
+    letter-spacing:1px;
+    transition:.2s;
+}
+
+.finish-button:hover {
+    background:white;
+    transform:translateY(-2px);
+}
+
+.finish-button:disabled {
+    opacity:.5;
+    cursor:not-allowed;
+    transform:none;
+}
+
+.secure-note {
+    text-align:center;
+    margin-top:14px;
+    font-size:10px;
+    color:var(--secondary);
+}
+
+.secure-note i {
+    color:var(--accent);
+    margin-right:5px;
+}
+
+/* ESTADO VAZIO */
+
+.empty-cart {
+    text-align:center;
+    padding:55px 20px;
+}
+
+.empty-cart i {
+    color:var(--accent);
+    font-size:45px;
+    margin-bottom:20px;
+}
+
+.empty-cart h2 {
+    font-size:20px;
+    margin-bottom:10px;
+}
+
+.empty-cart p {
+    color:var(--secondary);
+    font-size:12px;
+    margin-bottom:20px;
+}
+
+.empty-cart a {
+    display:inline-block;
+    background:var(--accent);
+    color:#111;
+    padding:13px 20px;
+    font-size:10px;
+    font-weight:900;
+}
+
+/* MODAL DE CONFIRMAÇÃO */
+
+.modal {
+    position:fixed;
+    inset:0;
+    z-index:1000;
+    background:rgba(0,0,0,.8);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+}
+
+.modal.active {
+    display:flex;
+}
+
+.modal-content {
+    width:min(450px,100%);
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:7px;
+    padding:35px;
+    text-align:center;
+}
+
+.success-icon {
+    width:65px;
+    height:65px;
+    display:grid;
+    place-items:center;
+    background:rgba(213,255,0,.12);
+    color:var(--accent);
+    font-size:28px;
+    border-radius:50%;
+    margin:0 auto 20px;
+}
+
+.modal-content h2 {
+    font-size:22px;
+    font-weight:900;
+    text-transform:uppercase;
+}
+
+.modal-content p {
+    color:var(--secondary);
+    font-size:12px;
+    line-height:1.8;
+    margin:12px 0;
+}
+
+.order-number {
+    padding:13px;
+    background:var(--background);
+    border:1px solid var(--border);
+    font-size:12px;
+    margin:20px 0;
+}
+
+.modal-content button {
+    width:100%;
+    padding:15px;
+    background:var(--accent);
+    border:none;
+    color:#111;
+    font-weight:900;
+    font-size:11px;
+}
+
+/* NOTIFICAÇÕES */
+
+#notificacoes {
+    position:fixed;
+    top:20px;
+    right:20px;
+    z-index:2000;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    width:350px;
+    max-width:calc(100% - 40px);
+}
+
+.toast {
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-left:3px solid var(--accent);
+    border-radius:5px;
+    padding:15px;
+    font-size:12px;
+    box-shadow:0 10px 30px rgba(0,0,0,.2);
+    animation:entrar .3s ease;
+}
+
+.toast.erro {
+    border-left-color:#ff5555;
+}
+
+@keyframes entrar {
+    from {opacity:0;transform:translateX(20px)}
+    to {opacity:1;transform:translateX(0)}
+}
+
+/* RODAPÉ */
+
+footer {
+    border-top:1px solid var(--border);
+    padding:25px 0;
+    color:var(--secondary);
+    text-align:center;
+    font-size:10px;
+}
+
+/* RESPONSIVO */
+
+@media(max-width:850px) {
+    .checkout-grid {
+        grid-template-columns:1fr;
+    }
+
+    .summary {
+        position:static;
+    }
+}
+
+@media(max-width:550px) {
+    .header-content {
+        min-height:72px;
+    }
+
+    .logo {
+        font-size:25px;
+    }
+
+    .voltar {
+        font-size:10px;
+    }
+
+    .intro {
+        padding-top:30px;
+    }
+
+    .card {
+        padding:18px;
+    }
+
+    .payment-options {
+        gap:6px;
+    }
+
+    .payment-option label {
+        min-height:85px;
+    }
+
+    .payment-option label span {
+        font-size:9px;
+    }
+
+    .payment-option label i {
+        font-size:19px;
+    }
+
+    .form-grid {
+        grid-template-columns:1fr;
+    }
+
+    .field.full {
+        grid-column:auto;
+    }
+
+    .pix-area {
+        justify-content:center;
+    }
+
+    .pix-code {
+        width:100%;
+    }
+
+    .steps {
+        gap:7px;
+    }
+
+    .step {
+        font-size:9px;
+    }
+
+    .step-line {
+        width:15px;
+    }
+
+    .modal-content {
+        padding:25px 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div id="notificacoes"></div>
+
+<header>
+    <div class="container header-content">
+        <a href="index.html" class="logo">VÉRTICE<span>.</span></a>
+
+        <div class="header-right">
+            <a href="index.html" class="voltar">
+                <i class="fa-solid fa-arrow-left"></i>
+                VOLTAR À LOJA
+            </a>
+
+            <button class="theme-button" id="botaoTema" aria-label="Alternar tema">
+                <i class="fa-solid fa-sun"></i>
+            </button>
+        </div>
+    </div>
+</header>
+
+<main class="container">
+
+    <section class="intro">
+        <span>VÉRTICE EXCLUSIVE</span>
+        <h1>Finalizar compra</h1>
+        <p>Estamos quase lá. Confira seus dados e escolha como deseja pagar.</p>
+    </section>
+
+    <div class="steps">
+        <div class="step">
+            <span class="step-number"><i class="fa-solid fa-check"></i></span>
+            Sacola
+        </div>
+
+        <div class="step-line"></div>
+
+        <div class="step active">
+            <span class="step-number">2</span>
+            Pagamento
+        </div>
+
+        <div class="step-line"></div>
+
+        <div class="step">
+            <span class="step-number">3</span>
+            Confirmação
+        </div>
+    </div>
+
+    <div id="checkoutVazio" class="card empty-cart" style="display:none">
+        <i class="fa-solid fa-bag-shopping"></i>
+        <h2>Sua sacola está vazia</h2>
+        <p>Adicione produtos antes de continuar para o pagamento.</p>
+        <a href="index.html">VOLTAR À LOJA</a>
+    </div>
+
+    <div class="checkout-grid" id="checkoutConteudo">
+
+        <div class="checkout-main">
+
+            <!-- ENDEREÇO -->
+
+            <section class="card">
+                <div class="card-heading">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <div>
+                        <h2>Endereço de entrega</h2>
+                        <p>Selecione onde deseja receber seu pedido.</p>
+                    </div>
+                </div>
+
+                <div id="areaEndereco">
+                    <p class="address-loading">Carregando seus endereços...</p>
+                </div>
+            </section>
+
+            <!-- PAGAMENTO -->
+
+            <section class="card">
+                <div class="card-heading">
+                    <i class="fa-regular fa-credit-card"></i>
+                    <div>
+                        <h2>Forma de pagamento</h2>
+                        <p>Escolha uma opção para continuar.</p>
+                    </div>
+                </div>
+
+                <div class="payment-options">
+
+                    <div class="payment-option">
+                        <input type="radio" name="pagamento" id="pix" value="PIX" checked>
+                        <label for="pix">
+                            <i class="fa-brands fa-pix"></i>
+                            <span>PIX</span>
+                        </label>
+                    </div>
+
+                    <div class="payment-option">
+                        <input type="radio" name="pagamento" id="cartao" value="Cartão">
+                        <label for="cartao">
+                            <i class="fa-regular fa-credit-card"></i>
+                            <span>Cartão</span>
+                        </label>
+                    </div>
+
+                    <div class="payment-option">
+                        <input type="radio" name="pagamento" id="boleto" value="Boleto">
+                        <label for="boleto">
+                            <i class="fa-solid fa-barcode"></i>
+                            <span>Boleto</span>
+                        </label>
+                    </div>
+
+                </div>
+
+                <!-- PIX -->
+
+                <div class="payment-panel active" id="painelPix">
+                    <h3>Pagamento via PIX</h3>
+                    <p>Na versão demonstrativa, o PIX será simulado. Nenhuma transferência será realizada.</p>
+
+                    <div class="pix-area">
+                        <div class="pix-illustration">
+                            <i class="fa-brands fa-pix"></i>
+                        </div>
+
+                        <div class="pix-code">
+                            <label>CÓDIGO PIX DEMONSTRATIVO</label>
+                            <input type="text" id="codigoPix" value="VERTICE-PIX-DEMONSTRACAO" readonly>
+
+                            <button type="button" onclick="copiarPix()">
+                                <i class="fa-regular fa-copy"></i>
+                                COPIAR CÓDIGO
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="demo-warning">
+                        <i class="fa-solid fa-circle-info"></i>
+                        <span>Este código não é um PIX válido. Ele serve apenas para demonstrar a interface da loja.</span>
+                    </div>
+                </div>
+
+                <!-- CARTÃO -->
+
+                <div class="payment-panel" id="painelCartao">
+                    <h3>Dados do cartão demonstrativo</h3>
+                    <p>Preencha os campos para testar a experiência. Nenhum dado será enviado ou armazenado.</p>
+
+                    <div class="form-grid">
+
+                        <div class="field full">
+                            <label for="nomeCartao">Nome do titular</label>
+                            <input type="text" id="nomeCartao" placeholder="Nome impresso no cartão" autocomplete="off">
+                        </div>
+
+                        <div class="field full">
+                            <label for="numeroCartao">Número do cartão</label>
+                            <input type="text" id="numeroCartao" placeholder="0000 0000 0000 0000" maxlength="19" inputmode="numeric" autocomplete="off">
+                        </div>
+
+                        <div class="field">
+                            <label for="validade">Validade</label>
+                            <input type="text" id="validade" placeholder="MM/AA" maxlength="5" autocomplete="off">
+                        </div>
+
+                        <div class="field">
+                            <label for="cvv">CVV</label>
+                            <input type="password" id="cvv" placeholder="000" maxlength="4" inputmode="numeric" autocomplete="off">
+                        </div>
+
+                    </div>
+
+                    <div class="demo-warning">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        <span>Não utilize dados reais. O formulário é apenas demonstrativo e não processa cartões.</span>
+                    </div>
+                </div>
+
+                <!-- BOLETO -->
+
+                <div class="payment-panel" id="painelBoleto">
+                    <h3>Pagamento via boleto</h3>
+                    <p>Na demonstração, um boleto fictício será apresentado após a confirmação.</p>
+
+                    <div class="boleto-illustration">
+                        <i class="fa-solid fa-barcode"></i>
+                        <strong>Boleto demonstrativo</strong>
+                        <small>Nenhum documento bancário válido será emitido.</small>
+                    </div>
+                </div>
+
+            </section>
+
+        </div>
+
+        <!-- RESUMO -->
+
+        <aside class="card summary">
+
+            <h2>Resumo do pedido</h2>
+
+            <div class="products-list" id="listaProdutos"></div>
+
+            <div class="summary-divider"></div>
+
+            <div class="summary-row">
+                <span>Subtotal</span>
+                <strong id="subtotal">R$ 0,00</strong>
+            </div>
+
+            <div class="summary-row">
+                <span>Frete demonstrativo</span>
+                <strong id="frete">R$ 0,00</strong>
+            </div>
+
+            <div class="summary-divider"></div>
+
+            <div class="summary-total">
+                <span>Total</span>
+                <strong id="total">R$ 0,00</strong>
+            </div>
+
+            <p class="shipping-note">
+                <i class="fa-solid fa-circle-info"></i>
+                O frete está zerado nesta versão demonstrativa. O valor real deverá ser configurado posteriormente.
+            </p>
+
+            <button class="finish-button" id="botaoFinalizar" type="button" onclick="confirmarPedido()">
+                CONFIRMAR PEDIDO
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+
+            <p class="secure-note">
+                <i class="fa-solid fa-lock"></i>
+                Ambiente demonstrativo. Sem cobrança real.
+            </p>
+
+        </aside>
+
+    </div>
+
+</main>
+
+<footer>
+    <div class="container">
+        © 2026 VÉRTICE. Todos os direitos reservados.
+    </div>
+</footer>
+
+<!-- MODAL -->
+
+<div class="modal" id="modalSucesso">
+    <div class="modal-content">
+
+        <div class="success-icon">
+            <i class="fa-solid fa-check"></i>
+        </div>
+
+        <h2>Pedido confirmado!</h2>
+
+        <p id="mensagemSucesso">
+            Seu pedido demonstrativo foi registrado.
+        </p>
+
+        <div class="order-number">
+            Número do pedido: <strong id="numeroPedido"></strong>
+        </div>
+
+        <p>
+            Esta é uma confirmação de demonstração. Nenhum pagamento foi realizado.
+        </p>
+
+        <button type="button" onclick="voltarLoja()">
+            CONTINUAR COMPRANDO
+        </button>
+
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js"></script>
+
+<script>
+/* CONFIGURAÇÕES */
+
+const CHAVE_CARRINHO = 'verticeCarrinho';
+const CHAVE_PEDIDOS = 'verticePedidos';
+
+let carrinho = [];
+let enderecos = [];
+let usuarioAtual = null;
+
+const areaEndereco = document.getElementById('areaEndereco');
+const listaProdutos = document.getElementById('listaProdutos');
+const botaoFinalizar = document.getElementById('botaoFinalizar');
+
+const FRETE = 0;
+
+/* NOTIFICAÇÕES */
+
+function aviso(mensagem, tipo = 'sucesso') {
+    const container = document.getElementById('notificacoes');
+    const elemento = document.createElement('div');
+
+    elemento.className = `toast ${tipo}`;
+    elemento.textContent = mensagem;
+
+    container.appendChild(elemento);
+
+    setTimeout(() => elemento.remove(), 3500);
+}
+
+/* TEMA */
+
+const botaoTema = document.getElementById('botaoTema');
+const iconeTema = botaoTema.querySelector('i');
+
+function aplicarTema(tema) {
+    const claro = tema === 'claro';
+
+    document.body.classList.toggle('tema-claro', claro);
+
+    iconeTema.className = claro
+        ? 'fa-solid fa-moon'
+        : 'fa-solid fa-sun';
+
+    localStorage.setItem('temaVertice', tema);
+}
+
+const temaSalvo = localStorage.getItem('temaVertice') || 'escuro';
+aplicarTema(temaSalvo);
+
+botaoTema.addEventListener('click', () => {
+    const temaAtual = document.body.classList.contains('tema-claro')
+        ? 'claro'
+        : 'escuro';
+
+    aplicarTema(temaAtual === 'claro' ? 'escuro' : 'claro');
+});
+
+/* UTILITÁRIOS */
+
+function moeda(valor) {
+    return Number(valor).toLocaleString('pt-BR', {
+        style:'currency',
+        currency:'BRL'
+    });
+}
+
+function escaparHTML(valor) {
+    return String(valor).replace(/[&<>"']/g, caractere => {
+        const entidades = {
+            '&':'&amp;',
+            '<':'&lt;',
+            '>':'&gt;',
+            '"':'&quot;',
+            "'":'&#039;'
+        };
+
+        return entidades[caractere];
+    });
+}
+
+function carregarCarrinho() {
+    try {
+        const dados = JSON.parse(
+            localStorage.getItem(CHAVE_CARRINHO) || '[]'
+        );
+
+        if (!Array.isArray(dados)) return [];
+
+        return dados.filter(produto =>
+            produto &&
+            typeof produto.nome === 'string' &&
+            Number.isFinite(Number(produto.preco)) &&
+            Number.isFinite(Number(produto.quantidade)) &&
+            Number(produto.quantidade) > 0
+        ).map(produto => ({
+            id:produto.id || produto.nome,
+            nome:produto.nome,
+            imagem:produto.imagem || '',
+            preco:Number(produto.preco),
+            quantidade:Number(produto.quantidade)
+        }));
+
+    } catch (erro) {
+        console.error('Erro ao carregar carrinho:', erro);
+        return [];
+    }
+}
+
+function calcularSubtotal() {
+    return carrinho.reduce((total, produto) => {
+        return total + produto.preco * produto.quantidade;
+    }, 0);
+}
+
+/* EXIBIR PRODUTOS */
+
+function carregarResumo() {
+    carrinho = carregarCarrinho();
+
+    const checkout = document.getElementById('checkoutConteudo');
+    const vazio = document.getElementById('checkoutVazio');
+
+    if (!carrinho.length) {
+        checkout.style.display = 'none';
+        vazio.style.display = 'block';
+        return;
+    }
+
+    checkout.style.display = 'grid';
+    vazio.style.display = 'none';
+
+    listaProdutos.innerHTML = carrinho.map(produto => `
+        <div class="product">
+
+            <img
+                src="${escaparHTML(produto.imagem || 'https://placehold.co/100x120/191919/d5ff00?text=VERTICE')}"
+                alt="${escaparHTML(produto.nome)}"
+            >
+
+            <div class="product-details">
+                <strong>${escaparHTML(produto.nome)}</strong>
+                <small>Quantidade: ${produto.quantidade}</small>
+            </div>
+
+            <span class="product-price">
+                ${moeda(produto.preco * produto.quantidade)}
+            </span>
+
+        </div>
+    `).join('');
+
+    const subtotal = calcularSubtotal();
+    const total = subtotal + FRETE;
+
+    document.getElementById('subtotal').textContent = moeda(subtotal);
+    document.getElementById('frete').textContent = moeda(FRETE);
+    document.getElementById('total').textContent = moeda(total);
+}
+
+/* ENDEREÇOS DO SUPABASE */
+
+async function carregarEnderecos() {
+    if (typeof supabaseClient === 'undefined') {
+        areaEndereco.innerHTML = `
+            <p class="address-empty">
+                Não foi possível conectar ao Supabase.
+                Verifique o arquivo js/supabase.js.
+            </p>
+        `;
+        return;
+    }
+
+    try {
+        const { data, error } = await supabaseClient.auth.getUser();
+
+        if (error) throw error;
+
+        usuarioAtual = data.user;
+
+        if (!usuarioAtual) {
+            areaEndereco.innerHTML = `
+                <div class="address-empty">
+                    Você precisa entrar na sua conta para utilizar seus endereços salvos.
+                    <br><br>
+                    <a href="login.html">ENTRAR NA MINHA CONTA →</a>
+                </div>
+            `;
+            return;
+        }
+
+        const { data: dados, error: erroEnderecos } = await supabaseClient
+            .from('addresses')
+            .select('*')
+            .eq('user_id', usuarioAtual.id)
+            .order('is_default', { ascending:false })
+            .order('created_at', { ascending:false });
+
+        if (erroEnderecos) throw erroEnderecos;
+
+        enderecos = dados || [];
+
+        if (!enderecos.length) {
+            areaEndereco.innerHTML = `
+                <div class="address-empty">
+                    Você ainda não possui endereços cadastrados.
+                    <br><br>
+                    <a href="enderecos.html">CADASTRAR ENDEREÇO →</a>
+                </div>
+            `;
+            return;
+        }
+
+        areaEndereco.innerHTML = `
+            <select class="address-select" id="enderecoSelecionado">
+                ${enderecos.map((endereco, index) => `
+                    <option value="${escaparHTML(endereco.id)}">
+                        ${escaparHTML(endereco.title || 'Endereço')} — ${escaparHTML(endereco.city || '')}
+                        ${endereco.is_default ? '(Principal)' : ''}
+                    </option>
+                `).join('')}
+            </select>
+
+            <div class="address-info" id="informacoesEndereco"></div>
+
+            <p style="margin-top:13px;font-size:10px;color:var(--secondary)">
+                <a href="enderecos.html" style="color:var(--accent);font-weight:800">
+                    <i class="fa-solid fa-pen"></i>
+                    GERENCIAR MEUS ENDEREÇOS
+                </a>
+            </p>
+        `;
+
+        const seletor = document.getElementById('enderecoSelecionado');
+
+        seletor.addEventListener('change', mostrarEndereco);
+        mostrarEndereco();
+
+    } catch (erro) {
+        console.error('Erro ao carregar endereços:', erro);
+
+        areaEndereco.innerHTML = `
+            <p class="address-empty">
+                Não foi possível carregar seus endereços.
+                Verifique a tabela addresses e as permissões do Supabase.
+            </p>
+        `;
+    }
+}
+
+function mostrarEndereco() {
+    const seletor = document.getElementById('enderecoSelecionado');
+    const informacoes = document.getElementById('informacoesEndereco');
+
+    if (!seletor || !informacoes) return;
+
+    const endereco = enderecos.find(item =>
+        String(item.id) === String(seletor.value)
+    );
+
+    if (!endereco) return;
+
+    informacoes.style.display = 'block';
+
+    informacoes.innerHTML = `
+        <strong>${escaparHTML(endereco.recipient || '')}</strong>
+        ${escaparHTML(endereco.street || '')}, ${escaparHTML(endereco.number || '')}
+        ${endereco.complement ? ' - ' + escaparHTML(endereco.complement) : ''}
+        <br>
+        ${escaparHTML(endereco.neighborhood || '')} -
+        ${escaparHTML(endereco.city || '')}/${escaparHTML(endereco.state || '')}
+        <br>
+        CEP: ${escaparHTML(endereco.cep || '')}
+    `;
+}
+
+/* FORMAS DE PAGAMENTO */
+
+const opcoesPagamento = document.querySelectorAll('input[name="pagamento"]');
+
+opcoesPagamento.forEach(opcao => {
+    opcao.addEventListener('change', () => {
+        document.querySelectorAll('.payment-panel').forEach(painel => {
+            painel.classList.remove('active');
+        });
+
+        const paineis = {
+            PIX:'painelPix',
+            Cartão:'painelCartao',
+            Boleto:'painelBoleto'
+        };
+
+        document.getElementById(paineis[opcao.value]).classList.add('active');
+    });
+});
+
+/* MÁSCARAS DO CARTÃO DEMONSTRATIVO */
+
+document.getElementById('numeroCartao').addEventListener('input', event => {
+    let valor = event.target.value.replace(/\D/g, '').slice(0,16);
+    valor = valor.replace(/(\d{4})(?=\d)/g, '$1 ');
+    event.target.value = valor;
+});
+
+document.getElementById('validade').addEventListener('input', event => {
+    let valor = event.target.value.replace(/\D/g, '').slice(0,4);
+
+    if (valor.length > 2) {
+        valor = valor.slice(0,2) + '/' + valor.slice(2);
+    }
+
+    event.target.value = valor;
+});
+
+document.getElementById('cvv').addEventListener('input', event => {
+    event.target.value = event.target.value.replace(/\D/g, '').slice(0,4);
+});
+
+/* COPIAR PIX */
+
+async function copiarPix() {
+    const codigo = document.getElementById('codigoPix').value;
+
+    try {
+        await navigator.clipboard.writeText(codigo);
+        aviso('Código demonstrativo copiado!');
+    } catch {
+        aviso('Não foi possível copiar o código.', 'erro');
+    }
+}
+
+/* VALIDAR PAGAMENTO */
+
+function validarPagamento() {
+    const metodo = document.querySelector('input[name="pagamento"]:checked')?.value;
+
+    if (!metodo) {
+        aviso('Selecione uma forma de pagamento.', 'erro');
+        return false;
+    }
+
+    if (metodo === 'Cartão') {
+        const nome = document.getElementById('nomeCartao').value.trim();
+        const numero = document.getElementById('numeroCartao').value.replace(/\D/g, '');
+        const validade = document.getElementById('validade').value.trim();
+        const cvv = document.getElementById('cvv').value.trim();
+
+        if (!nome || !numero || !validade || !cvv) {
+            aviso('Preencha todos os campos demonstrativos do cartão.', 'erro');
+            return false;
+        }
+
+        if (numero.length < 13 || numero.length > 19) {
+            aviso('Digite um número de cartão demonstrativo válido.', 'erro');
+            return false;
+        }
+
+        if (!/^(0[1-9]|1[0-2])\/\d{2}$/.test(validade)) {
+            aviso('Confira a validade do cartão.', 'erro');
+            return false;
+        }
+
+        if (cvv.length < 3) {
+            aviso('Confira o CVV.', 'erro');
+            return false;
+        }
+    }
+
+    return true;
+}
+
+/* CONFIRMAR PEDIDO */
+
+async function confirmarPedido() {
+    carrinho = carregarCarrinho();
+
+    if (!carrinho.length) {
+        aviso('Sua sacola está vazia.', 'erro');
+        return;
+    }
+
+    if (typeof supabaseClient === 'undefined') {
+        aviso('Conexão com o Supabase não encontrada.', 'erro');
+        return;
+    }
+
+    if (!usuarioAtual) {
+        aviso('Entre na sua conta para continuar.', 'erro');
+        return;
+    }
+
+    const seletor = document.getElementById('enderecoSelecionado');
+
+    if (!seletor) {
+        aviso('Cadastre um endereço antes de finalizar.', 'erro');
+        return;
+    }
+
+    const endereco = enderecos.find(item =>
+        String(item.id) === String(seletor.value)
+    );
+
+    if (!endereco) {
+        aviso('Selecione um endereço de entrega.', 'erro');
+        return;
+    }
+
+    if (!validarPagamento()) return;
+
+    const metodo = document.querySelector('input[name="pagamento"]:checked').value;
+
+    const subtotal = calcularSubtotal();
+    const total = subtotal + FRETE;
+
+    const numeroPedido = 'VRT-' + Date.now().toString().slice(-9);
+
+    const pedido = {
+        numero:numeroPedido,
+        usuario_id:usuarioAtual.id,
+        data:new Date().toISOString(),
+        status:'Confirmado - demonstração',
+        pagamento:metodo,
+        endereco:{
+            destinatario:endereco.recipient,
+            cep:endereco.cep,
+            rua:endereco.street,
+            numero:endereco.number,
+            complemento:endereco.complement,
+            bairro:endereco.neighborhood,
+            cidade:endereco.city,
+            estado:endereco.state
+        },
+        produtos:carrinho.map(produto => ({
+            id:produto.id,
+            nome:produto.nome,
+            imagem:produto.imagem,
+            preco:produto.preco,
+            quantidade:produto.quantidade
+        })),
+        subtotal,
+        frete:FRETE,
+        total,
+        demonstrativo:true
+    };
+
+    botaoFinalizar.disabled = true;
+    botaoFinalizar.textContent = 'PROCESSANDO...';
+
+    try {
+        /*
+          Nesta versão, os pedidos demonstrativos são salvos
+          no navegador. Nenhuma cobrança é realizada.
+        */
+
+        const pedidosSalvos = JSON.parse(
+            localStorage.getItem(CHAVE_PEDIDOS) || '[]'
+        );
+
+        pedidosSalvos.push(pedido);
+
+        localStorage.setItem(
+            CHAVE_PEDIDOS,
+            JSON.stringify(pedidosSalvos)
+        );
+
+        localStorage.removeItem(CHAVE_CARRINHO);
+
+        document.getElementById('numeroPedido').textContent = numeroPedido;
+
+        document.getElementById('mensagemSucesso').textContent =
+            `Seu pedido foi registrado com pagamento demonstrativo via ${metodo}.`;
+
+        document.getElementById('modalSucesso').classList.add('active');
+
+        carregarResumo();
+
+    } catch (erro) {
+        console.error('Erro ao confirmar pedido:', erro);
+        aviso('Não foi possível registrar o pedido.', 'erro');
+
+    } finally {
+        botaoFinalizar.disabled = false;
+        botaoFinalizar.innerHTML =
+            'CONFIRMAR PEDIDO <i class="fa-solid fa-arrow-right"></i>';
+    }
+}
+
+/* VOLTAR À LOJA */
+
+function voltarLoja() {
+    window.location.href = 'index.html';
+}
+
+/* INICIALIZAÇÃO */
+
+carregarResumo();
+carregarEnderecos();
+</script>
+
+</body>
+</html>
