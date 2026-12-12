@@ -1,0 +1,606 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meus Pedidos | VÉRTICE</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        :root {
+            --fundo: #101010;
+            --card: #181818;
+            --card-secundario: #202020;
+            --texto: #f5f5f5;
+            --texto-secundario: #999;
+            --borda: #2b2b2b;
+            --destaque: #d5ff00;
+            --sombra: rgba(0, 0, 0, .2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--fundo);
+            color: var(--texto);
+            min-height: 100vh;
+            transition: background .25s, color .25s;
+        }
+
+        body.tema-claro {
+            --fundo: #f4f4f1;
+            --card: #ffffff;
+            --card-secundario: #eeeeea;
+            --texto: #171717;
+            --texto-secundario: #707070;
+            --borda: #deded8;
+            --destaque: #d5ff00;
+            --sombra: rgba(0, 0, 0, .06);
+        }
+
+        header {
+            height: 76px;
+            padding: 0 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--borda);
+            background: var(--card);
+        }
+
+        .logo {
+            color: var(--texto);
+            text-decoration: none;
+            font-size: 25px;
+            font-weight: 800;
+            letter-spacing: 3px;
+        }
+
+        .logo span {
+            color: var(--destaque);
+        }
+
+        .acoes-header {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .btn-tema,
+        .voltar {
+            color: var(--texto);
+            background: transparent;
+            border: 1px solid var(--borda);
+            border-radius: 8px;
+            padding: 10px 14px;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .btn-tema:hover,
+        .voltar:hover {
+            border-color: var(--destaque);
+            color: var(--destaque);
+        }
+
+        main {
+            width: min(1050px, 88%);
+            margin: 55px auto;
+        }
+
+        .titulo-pagina {
+            margin-bottom: 30px;
+        }
+
+        .titulo-pagina h1 {
+            font-size: clamp(27px, 4vw, 36px);
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .titulo-pagina h1 span {
+            color: var(--destaque);
+        }
+
+        .titulo-pagina p {
+            color: var(--texto-secundario);
+            font-size: 14px;
+        }
+
+        .mensagem {
+            padding: 35px 20px;
+            text-align: center;
+            background: var(--card);
+            border: 1px solid var(--borda);
+            border-radius: 14px;
+            color: var(--texto-secundario);
+        }
+
+        .mensagem i {
+            font-size: 32px;
+            color: var(--destaque);
+            margin-bottom: 15px;
+        }
+
+        .mensagem h2 {
+            color: var(--texto);
+            font-size: 19px;
+            margin-bottom: 8px;
+        }
+
+        .mensagem p {
+            font-size: 14px;
+            margin-bottom: 18px;
+        }
+
+        .btn-principal {
+            display: inline-block;
+            padding: 12px 20px;
+            background: var(--destaque);
+            color: #111;
+            border: 0;
+            border-radius: 8px;
+            text-decoration: none;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .lista-pedidos {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .pedido {
+            background: var(--card);
+            border: 1px solid var(--borda);
+            border-radius: 13px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px var(--sombra);
+        }
+
+        .pedido-topo {
+            padding: 19px 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            border-bottom: 1px solid var(--borda);
+            flex-wrap: wrap;
+        }
+
+        .pedido-numero {
+            font-size: 14px;
+            font-weight: 800;
+        }
+
+        .pedido-data {
+            color: var(--texto-secundario);
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 7px 12px;
+            border-radius: 30px;
+            background: rgba(213, 255, 0, .12);
+            color: var(--destaque);
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .status.enviado {
+            background: rgba(70, 160, 255, .12);
+            color: #55aaff;
+        }
+
+        .status.entregue {
+            background: rgba(50, 190, 110, .12);
+            color: #36c879;
+        }
+
+        .status.cancelado {
+            background: rgba(255, 75, 75, .12);
+            color: #ff6666;
+        }
+
+        .pedido-conteudo {
+            padding: 20px 22px;
+        }
+
+        .produto {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 10px 0;
+        }
+
+        .produto + .produto {
+            border-top: 1px solid var(--borda);
+        }
+
+        .produto img {
+            width: 65px;
+            height: 65px;
+            border-radius: 8px;
+            object-fit: cover;
+            background: var(--card-secundario);
+        }
+
+        .produto-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .produto-info h3 {
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .produto-info p {
+            color: var(--texto-secundario);
+            font-size: 12px;
+        }
+
+        .produto-preco {
+            font-size: 13px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .pedido-rodape {
+            padding: 17px 22px;
+            border-top: 1px solid var(--borda);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .pedido-detalhes {
+            color: var(--texto-secundario);
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        .pedido-total {
+            text-align: right;
+        }
+
+        .pedido-total span {
+            display: block;
+            color: var(--texto-secundario);
+            font-size: 11px;
+            margin-bottom: 4px;
+        }
+
+        .pedido-total strong {
+            color: var(--destaque);
+            font-size: 20px;
+        }
+
+        .endereco {
+            margin-top: 15px;
+            padding: 13px;
+            background: var(--card-secundario);
+            border-radius: 8px;
+            color: var(--texto-secundario);
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        .endereco strong {
+            color: var(--texto);
+        }
+
+        @media (max-width: 600px) {
+            header {
+                height: auto;
+                min-height: 70px;
+                padding: 15px 5%;
+            }
+
+            .logo {
+                font-size: 20px;
+            }
+
+            .acoes-header {
+                gap: 8px;
+            }
+
+            .btn-tema,
+            .voltar {
+                padding: 9px;
+                font-size: 11px;
+            }
+
+            main {
+                width: 92%;
+                margin: 35px auto;
+            }
+
+            .pedido-topo,
+            .pedido-conteudo,
+            .pedido-rodape {
+                padding: 16px;
+            }
+
+            .produto img {
+                width: 54px;
+                height: 54px;
+            }
+
+            .produto-info h3 {
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <a href="index.html" class="logo">VÉR<span>TICE.</span></a>
+
+        <div class="acoes-header">
+            <button class="btn-tema" id="alternarTema" type="button">
+                <i class="fa-solid fa-sun"></i> Tema claro
+            </button>
+            <a href="index.html" class="voltar">
+                <i class="fa-solid fa-arrow-left"></i> Voltar
+            </a>
+        </div>
+    </header>
+
+    <main>
+        <section class="titulo-pagina">
+            <h1>Meus <span>pedidos.</span></h1>
+            <p>Acompanhe suas compras e consulte os detalhes dos seus pedidos.</p>
+        </section>
+
+        <section id="conteudoPedidos">
+            <div class="mensagem">
+                <i class="fa-solid fa-spinner fa-spin"></i>
+                <h2>Carregando seus pedidos...</h2>
+                <p>Aguarde um instante.</p>
+            </div>
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+
+    <script>
+        const conteudoPedidos = document.getElementById("conteudoPedidos");
+        const botaoTema = document.getElementById("alternarTema");
+
+        // Tema compartilhado com a página inicial
+        function aplicarTema(tema) {
+            document.body.classList.toggle("tema-claro", tema === "claro");
+
+            botaoTema.innerHTML = tema === "claro"
+                ? '<i class="fa-solid fa-moon"></i> Tema escuro'
+                : '<i class="fa-solid fa-sun"></i> Tema claro';
+
+            localStorage.setItem("temaVertice", tema);
+        }
+
+        const temaSalvo = localStorage.getItem("temaVertice") || "escuro";
+        aplicarTema(temaSalvo);
+
+        botaoTema.addEventListener("click", () => {
+            const temaAtual = localStorage.getItem("temaVertice") || "escuro";
+            aplicarTema(temaAtual === "claro" ? "escuro" : "claro");
+        });
+
+        function escaparHTML(valor) {
+            return String(valor ?? "").replace(/[&<>"']/g, caractere => ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#039;"
+            })[caractere]);
+        }
+
+        function formatarPreco(valor) {
+            return Number(valor || 0).toLocaleString("pt-BR", {
+                style: "currency",
+                currency: "BRL"
+            });
+        }
+
+        function formatarData(data) {
+            return new Date(data).toLocaleDateString("pt-BR", {
+                day: "2-digit",
+                month: "long",
+                year: "numeric"
+            });
+        }
+
+        function classeStatus(status) {
+            const valor = String(status || "").toLowerCase();
+
+            if (valor.includes("entregue")) return "entregue";
+            if (valor.includes("enviado")) return "enviado";
+            if (valor.includes("cancelado")) return "cancelado";
+
+            return "";
+        }
+
+        function montarEndereco(endereco) {
+            if (!endereco || typeof endereco !== "object") {
+                return "Endereço não informado.";
+            }
+
+            const linha1 = [
+                endereco.street,
+                endereco.number
+            ].filter(Boolean).join(", ");
+
+            const linha2 = [
+                endereco.neighborhood,
+                endereco.city,
+                endereco.state
+            ].filter(Boolean).join(" - ");
+
+            return [
+                endereco.recipient ? `<strong>${escaparHTML(endereco.recipient)}</strong>` : "",
+                escaparHTML(linha1),
+                escaparHTML(endereco.complement || ""),
+                escaparHTML(linha2),
+                endereco.cep ? "CEP: " + escaparHTML(endereco.cep) : ""
+            ].filter(Boolean).join("<br>");
+        }
+
+        function montarPedido(pedido) {
+            const produtos = Array.isArray(pedido.items) ? pedido.items : [];
+
+            const itensHTML = produtos.map(produto => {
+                const quantidade = Number(produto.quantidade || 1);
+                const preco = Number(produto.preco || 0);
+
+                return `
+                    <div class="produto">
+                        ${
+                            produto.imagem
+                                ? `<img src="${escaparHTML(produto.imagem)}" alt="${escaparHTML(produto.nome)}">`
+                                : `<img src="" alt="Produto">`
+                        }
+
+                        <div class="produto-info">
+                            <h3>${escaparHTML(produto.nome || "Produto")}</h3>
+                            <p>Quantidade: ${quantidade}</p>
+                        </div>
+
+                        <div class="produto-preco">
+                            ${formatarPreco(preco * quantidade)}
+                        </div>
+                    </div>
+                `;
+            }).join("");
+
+            const numeroPedido = String(pedido.id || "").slice(0, 8).toUpperCase();
+            const status = escaparHTML(pedido.status || "Recebido");
+            const metodo = escaparHTML(pedido.payment_method || "Não informado");
+
+            return `
+                <article class="pedido">
+                    <div class="pedido-topo">
+                        <div>
+                            <div class="pedido-numero">Pedido #${numeroPedido}</div>
+                            <div class="pedido-data">${formatarData(pedido.created_at)}</div>
+                        </div>
+
+                        <span class="status ${classeStatus(pedido.status)}">
+                            ${status}
+                        </span>
+                    </div>
+
+                    <div class="pedido-conteudo">
+                        ${itensHTML || "<p>Nenhum produto registrado neste pedido.</p>"}
+
+                        <div class="endereco">
+                            <strong><i class="fa-solid fa-location-dot"></i> Entrega</strong><br>
+                            ${montarEndereco(pedido.shipping_address)}
+                        </div>
+                    </div>
+
+                    <div class="pedido-rodape">
+                        <div class="pedido-detalhes">
+                            <div><i class="fa-regular fa-credit-card"></i> Pagamento: ${metodo}</div>
+                            <div><i class="fa-solid fa-box"></i> ${produtos.length} produto(s) diferente(s)</div>
+                        </div>
+
+                        <div class="pedido-total">
+                            <span>Total do pedido</span>
+                            <strong>${formatarPreco(pedido.total)}</strong>
+                        </div>
+                    </div>
+                </article>
+            `;
+        }
+
+        async function carregarPedidos() {
+            if (typeof supabaseClient === "undefined") {
+                conteudoPedidos.innerHTML = `
+                    <div class="mensagem">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                        <h2>Erro de conexão</h2>
+                        <p>Não foi possível encontrar a conexão com o Supabase. Verifique o arquivo js/supabase.js.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            try {
+                const { data: usuarioData, error: erroUsuario } =
+                    await supabaseClient.auth.getUser();
+
+                if (erroUsuario || !usuarioData.user) {
+                    window.location.href = "login.html";
+                    return;
+                }
+
+               const { data: pedidos, error } = await supabaseClient
+    .from("vertice_orders")
+    .select("*")
+    .eq("user_id", usuarioData.user.id)
+    .order("created_at", { ascending: false });
+
+                if (error) throw error;
+
+                if (!pedidos || pedidos.length === 0) {
+                    conteudoPedidos.innerHTML = `
+                        <div class="mensagem">
+                            <i class="fa-solid fa-bag-shopping"></i>
+                            <h2>Você ainda não fez nenhum pedido.</h2>
+                            <p>Quando realizar uma compra, ela aparecerá aqui.</p>
+                            <a href="index.html" class="btn-principal">Explorar produtos</a>
+                        </div>
+                    `;
+                    return;
+                }
+
+                conteudoPedidos.innerHTML = `
+                    <div class="lista-pedidos">
+                        ${pedidos.map(montarPedido).join("")}
+                    </div>
+                `;
+
+            } catch (erro) {
+                console.error("Erro ao carregar pedidos:", erro);
+
+                conteudoPedidos.innerHTML = `
+                    <div class="mensagem">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                        <h2>Não foi possível carregar seus pedidos.</h2>
+                        <p>${escaparHTML(erro.message || "Tente novamente mais tarde.")}</p>
+                        <button class="btn-principal" onclick="carregarPedidos()">Tentar novamente</button>
+                    </div>
+                `;
+            }
+        }
+
+        carregarPedidos();
+    </script>
+</body>
+</html>
