@@ -801,14 +801,15 @@ footer {padding:55px 0 20px}
     </div>
 </footer>
 
+
 <!-- SUPABASE -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/supabase.js"></script>
 
 <script>
 /* VERIFICAR SUPABASE */
-if (!window.supabaseClient) {
-    console.error('Supabase não foi inicializado. Verifique js/supabase.js.');
+if (typeof supabaseClient === 'undefined') {
+    throw new Error('Supabase não foi inicializado. Verifique js/supabase.js.');
 }
 
 /* TEMA */
@@ -851,10 +852,6 @@ function pesquisar() {
 
     if (!encontrados) alert('Nenhum produto encontrado.');
 }
-
-document.getElementById('campo-pesquisa').addEventListener('keydown', event => {
-    if (event.key === 'Enter') pesquisar();
-});
 
 /* FAVORITOS */
 const CHAVE_FAVORITOS = 'verticeFavoritos';
@@ -928,7 +925,7 @@ function mostrarFavoritos() {
     }
 }
 
-/* AVISOS DO PERFIL */
+/* AVISOS */
 function mostrarAviso(mensagem) {
     alert(mensagem);
 }
@@ -1058,9 +1055,9 @@ function atualizarCarrinho() {
                 <h3>${produto.nome}</h3>
                 <strong>${formatarMoeda(produto.preco * produto.quantidade)}</strong>
                 <div class="cart-quantity">
-                    <button type="button" onclick="alterarQuantidade(${index}, -1)" aria-label="Diminuir quantidade">−</button>
+                    <button type="button" onclick="alterarQuantidade(${index}, -1)">−</button>
                     <span>${produto.quantidade}</span>
-                    <button type="button" onclick="alterarQuantidade(${index}, 1)" aria-label="Aumentar quantidade">+</button>
+                    <button type="button" onclick="alterarQuantidade(${index}, 1)">+</button>
                 </div>
                 <button type="button" class="remove-product" onclick="removerProduto(${index})">
                     <i class="fa-solid fa-trash"></i> Remover
@@ -1106,45 +1103,75 @@ function inscrever(event) {
 
 /* PERFIL E SUPABASE */
 async function atualizarPerfil() {
-    if (!window.supabaseClient) return;
-
-    const {data:{user}, error} = await supabaseClient.auth.getUser();
-
     const nomeElemento = document.getElementById('profile-name');
     const emailElemento = document.getElementById('profile-email');
     const avatarElemento = document.getElementById('profile-avatar');
 
-    if (error || !user) {
-        nomeElemento.textContent = 'Visitante';
-        emailElemento.textContent = 'Adicione seus dados pessoais';
-        avatarElemento.textContent = 'V';
+    try {
+        const {data, error} = await supabaseClient.auth.getUser();
 
-        document.getElementById('edit-name').value = '';
-        document.getElementById('edit-email').value = '';
-        document.getElementById('edit-phone').value = '';
+        if (error) throw error;
 
-        return;
+        const user = data.user;
+
+        if (!user) {
+            nomeElemento.textContent = 'Visitante';
+            emailElemento.textContent = 'Adicione seus dados pessoais';
+            avatarElemento.textContent = 'V';
+
+            document.getElementById('edit-name').value = '';
+            document.getElementById('edit-email').value = '';
+            document.getElementById('edit-phone').value = '';
+
+            return;
+        }
+
+        // O e-mail vem diretamente da autenticação.
+        emailElemento.textContent = user.email || '';
+
+        // Recupera o nome dos metadados do cadastro.
+        let nome = user.user_metadata?.full_name || '';
+
+        // Mostra os dados sem depender da tabela profiles.
+        nomeElemento.textContent = nome || 'Cliente';
+        avatarElemento.textContent = (nome || 'C').charAt(0).toUpperCase();
+
+        document.getElementById('edit-email').value = user.email || '';
+        document.getElementById('edit-name').value = nome;
+
+        // Busca informações complementares na tabela.
+        try {
+            const {data:perfil, error:erroPerfil} = await supabaseClient
+                .from('profiles')
+                .select('full_name, phone')
+                .eq('id', user.id)
+                .maybeSingle();
+
+            if (erroPerfil) {
+                console.error('Erro ao buscar perfil:', erroPerfil);
+            } else if (perfil) {
+                if (perfil.full_name?.trim()) {
+                    nome = perfil.full_name.trim();
+                }
+
+                document.getElementById('edit-phone').value = perfil.phone || '';
+            }
+        } catch (erro) {
+            console.error('Erro ao consultar profiles:', erro);
+        }
+
+        if (!nome) {
+            nome = user.email?.split('@')[0] || 'Cliente';
+        }
+
+        nomeElemento.textContent = nome;
+        avatarElemento.textContent = nome.charAt(0).toUpperCase();
+        document.getElementById('edit-name').value = nome;
+
+    } catch (erro) {
+        console.error('Erro ao carregar perfil:', erro);
+        emailElemento.textContent = 'Não foi possível carregar o e-mail.';
     }
-
-    const {data:perfil, error:erroPerfil} = await supabaseClient
-        .from('profiles')
-        .select('full_name, phone')
-        .eq('id', user.id)
-        .maybeSingle();
-
-    if (erroPerfil) {
-        console.error('Erro ao buscar perfil:', erroPerfil);
-    }
-
-    const nome = perfil?.full_name || user.user_metadata?.full_name || 'Cliente';
-
-    nomeElemento.textContent = nome;
-    emailElemento.textContent = user.email || '';
-    avatarElemento.textContent = nome.trim().charAt(0).toUpperCase() || 'C';
-
-    document.getElementById('edit-name').value = nome;
-    document.getElementById('edit-email').value = user.email || '';
-    document.getElementById('edit-phone').value = perfil?.phone || '';
 }
 
 function alternarEdicao() {
@@ -1168,55 +1195,58 @@ function fecharPerfil() {
     document.getElementById('profile-sidebar').classList.remove('active');
     document.getElementById('profile-overlay').classList.remove('active');
     document.body.style.overflow = '';
-
-    // Fecha também o formulário de edição
     document.getElementById('profile-form').classList.remove('active');
 }
 
 async function salvarPerfil(event) {
     event.preventDefault();
 
-    const {data:{user}, error} = await supabaseClient.auth.getUser();
+    const botao = document.querySelector('.profile-save');
+    const mensagem = document.getElementById('profile-message');
 
-    if (error || !user) {
-        alert('Você precisa entrar na sua conta.');
-        return;
-    }
+    botao.disabled = true;
+    botao.textContent = 'Salvando...';
+    mensagem.textContent = '';
 
-    const nome = document.getElementById('edit-name').value.trim();
-    const telefone = document.getElementById('edit-phone').value.trim();
+    try {
+        const {data:{user}, error} = await supabaseClient.auth.getUser();
 
-    if (!nome) {
-        alert('Digite seu nome.');
-        return;
-    }
+        if (error) throw error;
+        if (!user) throw new Error('Você precisa entrar na sua conta.');
 
-    const {error:erroAtualizacao} = await supabaseClient
-        .from('profiles')
-        .upsert({
-            id:user.id,
-            full_name:nome,
-            phone:telefone
+        const nome = document.getElementById('edit-name').value.trim();
+        const telefone = document.getElementById('edit-phone').value.trim();
+
+        if (!nome) throw new Error('Digite seu nome.');
+
+        const {error:erroAtualizacao} = await supabaseClient
+            .from('profiles')
+            .upsert({
+                id:user.id,
+                full_name:nome,
+                phone:telefone
+            });
+
+        if (erroAtualizacao) throw erroAtualizacao;
+
+        const {error:erroMetadata} = await supabaseClient.auth.updateUser({
+            data:{full_name:nome}
         });
 
-    if (erroAtualizacao) {
-        console.error(erroAtualizacao);
-        alert('Não foi possível atualizar seus dados.');
-        return;
+        if (erroMetadata) {
+            console.error('Erro ao atualizar metadados:', erroMetadata);
+        }
+
+        await atualizarPerfil();
+        mensagem.textContent = 'Informações atualizadas com sucesso!';
+
+    } catch (erro) {
+        console.error('Erro ao salvar perfil:', erro);
+        mensagem.textContent = erro.message || 'Não foi possível atualizar seus dados.';
+    } finally {
+        botao.disabled = false;
+        botao.textContent = 'Salvar alterações';
     }
-
-    const {error:erroMetadata} = await supabaseClient.auth.updateUser({
-        data:{full_name:nome}
-    });
-
-    if (erroMetadata) {
-        console.error('Erro ao atualizar metadados:', erroMetadata);
-    }
-
-    await atualizarPerfil();
-
-    document.getElementById('profile-message').textContent =
-        'Informações atualizadas com sucesso!';
 }
 
 async function sairPerfil() {
@@ -1239,20 +1269,22 @@ async function sairPerfil() {
 
 /* BOTÕES ENTRAR E PERFIL */
 async function atualizarBotoesUsuario() {
-    const {data:{user}, error} = await supabaseClient.auth.getUser();
+    try {
+        const {data:{user}, error} = await supabaseClient.auth.getUser();
 
-    if (error) {
-        console.error('Erro ao verificar usuário:', error);
-        return;
+        if (error) throw error;
+
+        const botaoEntrar = document.getElementById('login-button');
+        const botaoPerfil = document.getElementById('profile-button');
+
+        if (!botaoEntrar || !botaoPerfil) return;
+
+        botaoEntrar.style.display = user ? 'none' : 'inline-flex';
+        botaoPerfil.style.display = 'flex';
+
+    } catch (erro) {
+        console.error('Erro ao verificar usuário:', erro);
     }
-
-    const botaoEntrar = document.getElementById('login-button');
-    const botaoPerfil = document.getElementById('profile-button');
-
-    if (!botaoEntrar || !botaoPerfil) return;
-
-    botaoEntrar.style.display = user ? 'none' : 'inline-flex';
-    botaoPerfil.style.display = 'flex';
 }
 
 /* INICIALIZAÇÃO */
@@ -1276,7 +1308,6 @@ supabaseClient.auth.onAuthStateChange((event, session) => {
         botaoPerfil.style.display = 'flex';
     }
 
-    // Atualiza os dados depois que a mudança de autenticação terminar.
     if (event === 'SIGNED_IN' || event === 'SIGNED_OUT' || event === 'USER_UPDATED') {
         setTimeout(() => {
             atualizarPerfil();
@@ -1293,6 +1324,5 @@ document.addEventListener('keydown', event => {
     }
 });
 </script>
-
 </body>
 </html>
