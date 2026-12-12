@@ -1,5 +1,6 @@
 
 const form = document.getElementById("formLogin");
+const linkEsqueciSenha = document.getElementById("esqueciSenha");
 
 function mostrarAviso(mensagem, tipo = "sucesso") {
     let container = document.getElementById("vertice-notifications");
@@ -24,7 +25,6 @@ function mostrarAviso(mensagem, tipo = "sucesso") {
 
     setTimeout(() => {
         aviso.classList.add("saindo");
-
         setTimeout(() => aviso.remove(), 300);
     }, 3500);
 }
@@ -107,6 +107,56 @@ estilo.textContent = `
 
 document.head.appendChild(estilo);
 
+// Recuperação de senha
+if (linkEsqueciSenha) {
+    linkEsqueciSenha.addEventListener("click", async function(event) {
+        event.preventDefault();
+
+        const email = document.getElementById("email").value.trim();
+
+        if (!email) {
+            mostrarAviso("Digite seu e-mail antes de recuperar a senha.", "erro");
+            document.getElementById("email").focus();
+            return;
+        }
+
+        linkEsqueciSenha.style.pointerEvents = "none";
+        linkEsqueciSenha.style.opacity = ".5";
+
+        try {
+            const paginaRedefinicao = new URL(
+                "redefinir-senha.html",
+                window.location.href
+            ).href;
+
+            const { error } = await supabaseClient.auth.resetPasswordForEmail(
+                email,
+                {
+                    redirectTo: paginaRedefinicao
+                }
+            );
+
+            if (error) {
+                console.error("Erro na recuperação:", error);
+                mostrarAviso("Não foi possível enviar o e-mail. Tente novamente.", "erro");
+                return;
+            }
+
+            mostrarAviso(
+                "Se o e-mail estiver cadastrado, você receberá um link para redefinir sua senha."
+            );
+
+        } catch (error) {
+            console.error("Erro inesperado:", error);
+            mostrarAviso("Erro ao solicitar recuperação de senha.", "erro");
+
+        } finally {
+            linkEsqueciSenha.style.pointerEvents = "auto";
+            linkEsqueciSenha.style.opacity = "1";
+        }
+    });
+}
+
 // Login
 if (!form) {
     console.error("Formulário formLogin não encontrado.");
@@ -122,7 +172,7 @@ if (!form) {
         botao.textContent = "Entrando...";
 
         try {
-            const { data, error } = await supabaseClient.auth.signInWithPassword({
+            const { error } = await supabaseClient.auth.signInWithPassword({
                 email: email,
                 password: senha
             });
@@ -132,7 +182,7 @@ if (!form) {
                 return;
             }
 
-            mostrarAviso("Login realizado com sucesso!", "sucesso");
+            mostrarAviso("Login realizado com sucesso!");
 
             setTimeout(() => {
                 window.location.href = "index.html";

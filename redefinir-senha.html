@@ -1,0 +1,355 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Redefinir senha | VÉRTICE</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        :root {
+            --preto: #101010;
+            --card: #181818;
+            --input: #202020;
+            --verde: #d5ff00;
+            --branco: #fff;
+            --cinza: #999;
+            --borda: #303030;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 25px;
+            background: var(--preto);
+            color: var(--branco);
+        }
+
+        .logo {
+            position: absolute;
+            top: 30px;
+            left: 45px;
+        }
+
+        .logo a {
+            color: white;
+            font-size: 25px;
+            font-weight: 900;
+            letter-spacing: 4px;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--verde);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 440px;
+            padding: 42px;
+            background: var(--card);
+            border: 1px solid var(--borda);
+            border-radius: 15px;
+            box-shadow: 0 20px 70px #0005;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 27px;
+            font-weight: 800;
+            margin-bottom: 9px;
+        }
+
+        .header p {
+            color: var(--cinza);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .input-group {
+            margin-bottom: 21px;
+        }
+
+        label {
+            display: block;
+            color: #e5e5e5;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 9px;
+        }
+
+        input {
+            width: 100%;
+            height: 49px;
+            padding: 0 15px;
+            background: var(--input);
+            border: 1px solid #383838;
+            border-radius: 7px;
+            outline: none;
+            color: white;
+            font-size: 14px;
+        }
+
+        input:focus {
+            border-color: var(--verde);
+            box-shadow: 0 0 0 3px #d5ff0018;
+        }
+
+        input::placeholder {
+            color: #777;
+        }
+
+        .btn {
+            width: 100%;
+            height: 50px;
+            border: none;
+            border-radius: 7px;
+            background: var(--verde);
+            color: #101010;
+            font-size: 14px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: .25s;
+        }
+
+        .btn:hover {
+            background: #e4ff55;
+            transform: translateY(-2px);
+        }
+
+        .btn:disabled {
+            opacity: .6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .voltar {
+            display: block;
+            text-align: center;
+            margin-top: 25px;
+            color: #999;
+            font-size: 12px;
+            text-decoration: none;
+        }
+
+        .voltar:hover {
+            color: var(--verde);
+        }
+
+        .mensagem {
+            display: none;
+            padding: 13px;
+            margin-bottom: 20px;
+            border-radius: 7px;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .mensagem.erro {
+            display: block;
+            color: #ff7777;
+            background: #ff555510;
+            border: 1px solid #ff555540;
+        }
+
+        .mensagem.sucesso {
+            display: block;
+            color: var(--verde);
+            background: #d5ff0010;
+            border: 1px solid #d5ff0040;
+        }
+
+        @media(max-width: 480px) {
+            .logo {
+                top: 22px;
+                left: 22px;
+            }
+
+            .logo a {
+                font-size: 21px;
+            }
+
+            .container {
+                padding: 32px 24px;
+                margin-top: 55px;
+            }
+
+            .header h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="logo">
+        <a href="index.html">VÉRTICE<span>.</span></a>
+    </div>
+
+    <main class="container">
+
+        <div class="header">
+            <h1>Nova senha.</h1>
+            <p>Escolha uma nova senha para recuperar o acesso à sua conta.</p>
+        </div>
+
+        <div id="mensagem" class="mensagem"></div>
+
+        <form id="formRedefinir" style="display:none;">
+
+            <div class="input-group">
+                <label for="novaSenha">Nova senha</label>
+                <input
+                    type="password"
+                    id="novaSenha"
+                    placeholder="Digite sua nova senha"
+                    minlength="6"
+                    autocomplete="new-password"
+                    required>
+            </div>
+
+            <div class="input-group">
+                <label for="confirmarSenha">Confirmar nova senha</label>
+                <input
+                    type="password"
+                    id="confirmarSenha"
+                    placeholder="Digite novamente sua senha"
+                    minlength="6"
+                    autocomplete="new-password"
+                    required>
+            </div>
+
+            <button type="submit" class="btn" id="btnRedefinir">
+                Salvar nova senha
+            </button>
+
+        </form>
+
+        <a href="login.html" class="voltar">
+            ← Voltar para o login
+        </a>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+
+    <script>
+        const form = document.getElementById("formRedefinir");
+        const mensagem = document.getElementById("mensagem");
+        const botao = document.getElementById("btnRedefinir");
+
+        function mostrarMensagem(texto, tipo) {
+            mensagem.textContent = texto;
+            mensagem.className = "mensagem " + tipo;
+        }
+
+        async function verificarSessao() {
+            try {
+                // O Supabase processa o código de recuperação
+                // recebido na URL durante a inicialização.
+
+                const { data, error } = await supabaseClient.auth.getSession();
+
+                if (error || !data.session) {
+                    mostrarMensagem(
+                        "Este link é inválido ou expirou. Solicite uma nova recuperação de senha.",
+                        "erro"
+                    );
+                    return;
+                }
+
+                form.style.display = "block";
+
+            } catch (error) {
+                console.error(error);
+                mostrarMensagem(
+                    "Não foi possível validar o link. Solicite uma nova recuperação.",
+                    "erro"
+                );
+            }
+        }
+
+        verificarSessao();
+
+        form.addEventListener("submit", async function(event) {
+            event.preventDefault();
+
+            const novaSenha = document.getElementById("novaSenha").value;
+            const confirmarSenha = document.getElementById("confirmarSenha").value;
+
+            if (novaSenha.length < 6) {
+                mostrarMensagem(
+                    "A senha precisa ter pelo menos 6 caracteres.",
+                    "erro"
+                );
+                return;
+            }
+
+            if (novaSenha !== confirmarSenha) {
+                mostrarMensagem(
+                    "As senhas não correspondem.",
+                    "erro"
+                );
+                return;
+            }
+
+            botao.disabled = true;
+            botao.textContent = "Salvando...";
+
+            try {
+                const { error } = await supabaseClient.auth.updateUser({
+                    password: novaSenha
+                });
+
+                if (error) {
+                    throw error;
+                }
+
+                mostrarMensagem(
+                    "Senha alterada com sucesso! Você será redirecionado para o login.",
+                    "sucesso"
+                );
+
+                form.style.display = "none";
+
+                await supabaseClient.auth.signOut();
+
+                setTimeout(() => {
+                    window.location.href = "login.html";
+                }, 2500);
+
+            } catch (error) {
+                console.error("Erro ao redefinir senha:", error);
+
+                mostrarMensagem(
+                    error.message || "Não foi possível alterar sua senha.",
+                    "erro"
+                );
+
+                botao.disabled = false;
+                botao.textContent = "Salvar nova senha";
+            }
+        });
+    </script>
+
+</body>
+</html>
