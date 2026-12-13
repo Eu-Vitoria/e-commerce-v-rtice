@@ -127,22 +127,23 @@ if (!form) {
         botao.textContent = "Criando conta...";
 
         try {
-            const { data, error } = await supabaseClient.auth.signUp({
-                email: email,
-                password: senha,
-                options: {
-                    data: {
-                        full_name: nome
-                    }
-                }
-            });
+          const { data, error } = await supabaseClient.auth.signUp({
+    email: email,
+    password: senha,
+    options: {
+        data: {
+            full_name: nome
+        },
+        emailRedirectTo: window.location.origin + "https://e-commerce-vertice.vercel.app/login.html"
+    }
+});
 
             if (error) {
                 throw error;
             }
 
             mostrarAviso(
-                "Conta criada com sucesso! Verifique seu e-mail para confirmar o cadastro, caso solicitado."
+                "Conta criada com sucesso! Verifique o Spam do seu e-mail para confirmar o cadastro, caso solicitado."
             );
 
             setTimeout(() => {

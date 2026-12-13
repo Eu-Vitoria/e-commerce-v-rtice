@@ -129,12 +129,10 @@ if (linkEsqueciSenha) {
                 window.location.href
             ).href;
 
-            const { error } = await supabaseClient.auth.resetPasswordForEmail(
-                email,
-                {
-                    redirectTo: paginaRedefinicao
-                }
-            );
+          const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
+    redirectTo: "https://e-commerce-vertice.vercel.app/redefinir-senha.html"
+});
+
 
             if (error) {
                 console.error("Erro na recuperação:", error);
